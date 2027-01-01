@@ -54,9 +54,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 #back{right:auto;left:calc(var(--lb)/2 - 15px);top:8px}
 #lt{display:flex;position:absolute;left:0;width:var(--lb);top:46px;bottom:10px;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
 #lt span{writing-mode:vertical-rl;transform:rotate(180deg);overflow:hidden;color:#2a1d12}
-#lt span.ti{max-height:118px;max-width:40px;font-size:16px;line-height:1.05;text-overflow:ellipsis}
-#lt span.ti.m{font-size:13px}#lt span.ti.l{font-size:11.5px}
-#lt span.cp{position:absolute;left:50%;top:4px;margin-left:-8px;max-height:78px;font-size:12px;line-height:1.1;color:#8a5a2b;white-space:nowrap}
+#lt span.ti{max-height:100px;max-width:44px;font-size:16px;line-height:1.05;text-overflow:ellipsis}
+#lt span.ti.m{font-size:13px}#lt span.ti.l{font-size:11px}
+#lt span.cp{position:absolute;left:50%;top:4px;margin-left:-8px;max-height:62px;font-size:12px;line-height:1.1;color:#8a5a2b;white-space:nowrap}
 }
 #fi{display:none}
 #upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:30;display:none;border:0;background:#C96A2B;color:#fff;font:inherit;font-size:14px;padding:10px 18px;border-radius:20px;box-shadow:0 4px 14px #0005}
@@ -134,7 +134,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.1.6";
+const VER="0.1.7";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -167,6 +167,7 @@ function render(){
     let sub="";if(hits&&hits.includes(s)){const ix=s.tl.toLowerCase().indexOf(q.toLowerCase());sub="<small>"+(ix>=0?esc(s.tl.slice(Math.max(0,ix-20),ix+50)):"im Text")+"</small>"}
     h+='<div class="row" data-i="'+i+'"><div class="t">'+t+sub+'</div><span class="bk '+s.b+'">'+(s.b==="cs"?"Sammlung":"2018")+'</span></div>'});
   if(!rows.length)h='<div style="padding:24px;text-align:center;color:var(--green)">Nichts gefunden.</div>';
+  if(SONGS.length&&!nq)h+='<div style="text-align:center;font-size:11px;color:var(--green);opacity:.6;padding:14px 0">Version '+VER+'</div>';
   box.innerHTML=h;
   $("#abc").style.display=nq?"none":"flex";
   if(!nq){const have=new Set(rows.map(L0));$("#abc").innerHTML=[..."#ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c=>'<span data-l="'+c+'" style="opacity:'+(have.has(c)?1:.25)+'">'+c+'</span>').join("")}}
