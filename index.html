@@ -133,7 +133,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.1.4";
+const VER="0.1.5";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -313,16 +313,18 @@ function sheetHtml(s){
   const cls=(x,vb)=>x.hl?" hl "+ihc(curT||lastS):(curT==="t-v"||x.vb?" vbg":curT==="t-out"?" vbg tbo":curT==="t-int"?" vbg tbi":"");
   for(let n=k;n<it.length;n++){const x=it[n];
     if(x.k==="blank"){flush();curT="";continue}
-    if(x.k==="sec"){flush();const T=x.ty||ipdSecType(x.t);curT=T;lastS=T;if(/^capo/i.test(x.t)){CAPO=x.t.replace(/^capo\s*/i,"Capo ");continue}pend='<span class="lab '+T+'">'+ipdEsc(abbr(x.t))+(x.rep?"×"+x.rep:"")+"</span>";keep=2;continue}
+    if(x.k==="sec"){flush();const T=x.ty||ipdSecType(x.t);curT=T;lastS=T;if(/^capo/i.test(x.t)){CAPO=x.t.replace(/^capo\s*/i,"Capo ");continue}
+      const nx=it[n+1];if(!nx||nx.k==="blank"||nx.k==="sec"){kp='<div class="sec '+T+(x.hl&&T==="t-ch"?" hl":"")+'">'+ipdEsc(x.t)+(x.rep?ibadge(x.rep):"")+"</div>";keep=2;continue}
+      pend='<span class="lab '+T+'">'+ipdEsc(abbr(x.t))+(x.rep?"×"+x.rep:"")+"</span>";keep=2;continue}
     if(x.k==="crow"){add('<div class="cr'+cls(x)+'">'+x.cc.map(tk=>typeof tk==="object"?ibadge(tk.rep):ipdEsc(tk)).join(" ")+(x.rep?ibadge(x.rep):"")+"</div>");continue}
     add('<p class="ln'+cls(x)+'" style="margin-top:0">'+ipdLine(x.segs)+(x.rep?" "+ibadge(x.rep):"")+"</p>")}
   flush();
   return '<div class="ttl"><b>'+ipdEsc(s.t)+"</b>"+(CAPO?'<span class="cp">'+ipdEsc(CAPO)+"</span>":"<span></span>")+"</div>"+h}
 let CAPO="";
-const abbr=t=>{t=String(t).trim().replace(/^wdh\.?\s*/i,"");let m;
-  if(m=t.match(/^(verse|vers|strophe)\s*(\d+)?/i))return"V"+(m[2]||"");
+const abbr=t=>{t=String(t).trim();const w=/^wdh\.?\s*/i.test(t)?"W":"";t=t.replace(/^wdh\.?\s*/i,"");let m;
+  if(m=t.match(/^(verse|vers|strophe)\s*(\d+)?/i))return w+"V"+(m[2]||"");
   if(/^pre/i.test(t))return"PC";if(/^post/i.test(t))return"PO";
-  if(/^(chorus|refrain|refr|kehrreim)/i.test(t))return"C";
+  if(/^(chorus|refrain|refr|kehrreim)/i.test(t))return w+"C";
   if(/^bridge/i.test(t))return"B";if(/^intro/i.test(t))return"I";if(/^outro|^coda|^schluss/i.test(t))return"O";
   if(/^solo/i.test(t))return"S";if(/^inter|^instr|^zwisch/i.test(t))return"Z";return t.length>4?t.slice(0,3):t};
 let POS=-1;const land=()=>matchMedia('(orientation:landscape)').matches;
