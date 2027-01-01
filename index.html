@@ -38,12 +38,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 #empty button{margin-top:12px;border:0;background:var(--green);color:#fff;font:inherit;font-size:17px;padding:14px 24px;border-radius:14px}
 #reader{position:fixed;inset:0;background:#F4EAD5;z-index:10;display:none;touch-action:pan-y}
 #reader.on{display:block}
-#zl{position:absolute;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)}
+:root{--lb:max(env(safe-area-inset-left),48px)}
+#zl{position:absolute;left:0;right:0;top:env(safe-area-inset-top);bottom:max(0px,calc(env(safe-area-inset-bottom) - 16px))}
+#lt{display:none}
 #back{position:absolute;z-index:3;right:max(6px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));width:30px;height:30px;border-radius:15px;border:0;background:#2F4A36b3;color:#fff;font-size:14px;font-family:inherit;padding:0}
 #isheet .ttl{padding-right:36px}
-@media (orientation:landscape){#zl{right:max(36px,env(safe-area-inset-right))}#isheet .ttl{padding-right:0}}
-#msg{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:#25301fe6;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;display:none;max-width:88vw;text-align:center}
+#isheet.nott .ttl{display:none}
+@media (orientation:landscape){
+#zl{left:var(--lb);right:0;top:0;bottom:0}
+#isheet{padding:4px 10px 8px 6px!important}
+#back{right:auto;left:calc(var(--lb)/2 - 15px);top:8px}
+#lt{display:flex;position:absolute;left:0;width:var(--lb);top:46px;bottom:10px;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+#lt span{writing-mode:vertical-rl;transform:rotate(180deg);max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:1.1;color:#2a1d12}
+}
 #fi{display:none}
+#upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:30;display:none;border:0;background:#C96A2B;color:#fff;font:inherit;font-size:14px;padding:10px 18px;border-radius:20px;box-shadow:0 4px 14px #0005}
 #isheet .ttl{white-space:nowrap}
 #isheet{position:absolute;inset:0;background:#F4EAD5;color:#2a1d12;overflow-x:auto;overflow-y:hidden;column-gap:22px;column-fill:auto;column-rule:1px solid #d8c7a455;padding:4px calc(env(safe-area-inset-right) + 12px) 4px calc(env(safe-area-inset-left) + 12px);font-size:var(--fs,20px);line-height:1.2;-webkit-user-select:none;user-select:none;text-align:left}
 #isheet.bal{column-fill:balance}
@@ -113,11 +122,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
   <div id="list"></div>
   <div id="abc"></div>
 </div>
-<div id="reader"><div id="zl"></div><button id="back" aria-label="Zurück">✕</button></div>
+<div id="reader"><div id="lt"><span></span></div><div id="zl"></div><button id="back" aria-label="Zurück">✕</button></div>
 <input id="fi" type="file">
-<div id="msg"></div>
+<div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
+const VER="0.1.2";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -265,7 +275,7 @@ function ipdFit0(zl,kwm){
     ns.forEach(n=>{if(n===4&&!FC&&Math.max(R[0][1]||0,R[0][2]||0,R[0][3]||0)>=CAP)return;R[0][n]=search(n,0,frei)});
     let lv=0;ns.forEach(n=>{if(n===4&&!FC&&mx(R[0])>=CAP)return;R[1][n]=search(n,1,frei)});
     if(mx(R[1])>=mx(R[0])*1.08)lv=1;
-    if(mx(R[lv])<16){ns.forEach(n=>{R[2][n]=search(n,2,frei)});if(mx(R[2])>=mx(R[lv])*1.25)lv=2}
+    if(mx(R[lv])<22){ns.forEach(n=>{R[2][n]=search(n,2,frei)});if(mx(R[2])>=mx(R[lv])*1.12)lv=2}
     const RR=R[lv],top=mx(RR);
     if(!top)return{f:0,n:ns[0],frei};
     let cand=ns.filter(n=>(RR[n]||0)>=top*.985&&RR[n]!==undefined);let n;
@@ -302,13 +312,13 @@ function sheetHtml(s){
     add('<p class="ln'+cls(x)+'" style="margin-top:0">'+ipdLine(x.segs)+(x.rep?" "+ibadge(x.rep):"")+"</p>")}
   flush();
   return '<div class="ttl"><b>'+ipdEsc(s.t)+"</b><span></span></div>"+h}
-let POS=-1;
-function fit(){const zl=$("#zl"),sh=zl.firstChild;if(!sh||!$("#reader").classList.contains("on"))return;sh.style.overflowY="hidden";ipdFit0(zl,1);ipdW1(sh);
+let POS=-1;const land=()=>matchMedia('(orientation:landscape)').matches;
+function fit(){const zl=$("#zl"),sh=zl.firstChild;if(!sh||!$("#reader").classList.contains("on"))return;sh.classList.toggle("nott",land());sh.style.overflowY="hidden";ipdFit0(zl,1);ipdW1(sh);
   const f=parseFloat(sh.style.getPropertyValue("--fs"))||0;
-  if(f<9.5){const M=ipdModel(sh),box=ipdBox(sh),b2={W:box.W,H:1e5,gap:box.gap};ipdApply(sh,M,b2,13,1,false,true);sh.style.overflowY="auto";sh.style.overflowX="hidden";sh.querySelectorAll(".col").forEach(c=>{c.style.height="auto"});sh.dataset.sc="1";ipdW1(sh)}}
+  if(f<8.5){const M=ipdModel(sh),box=ipdBox(sh),b2={W:box.W,H:1e5,gap:box.gap};ipdApply(sh,M,b2,13,1,false,true);sh.style.overflowY="auto";sh.style.overflowX="hidden";sh.querySelectorAll(".col").forEach(c=>{c.style.height="auto"});sh.dataset.sc="1";ipdW1(sh)}}
 async function openSong(i){
   const s=CUR[i];if(!s)return;POS=i;
-  const zl=$("#zl");zl.innerHTML="";const sh=document.createElement("div");sh.id="isheet";sh.className="icol fl";sh.innerHTML=sheetHtml(s);
+  const zl=$("#zl");zl.innerHTML="";const sh=document.createElement("div");sh.id="isheet";sh.className="icol fl"+(land()?" nott":"");$("#lt span").textContent=s.t;sh.innerHTML=sheetHtml(s);
   sh.querySelectorAll(".sec.cbk").forEach(x=>{const q=x.closest(".blk");if(q)q.classList.add("cb")});ipdW1(sh,true);zl.appendChild(sh);
   $("#reader").classList.add("on");
   try{await document.fonts.load('600 20px LexendLK')}catch(_){}
@@ -340,5 +350,8 @@ $("#fi").addEventListener("change",async e=>{const f=e.target.files[0];e.target.
 (async()=>{try{SH=(await kvGet("sheets"))||{}}catch(_){SH={}}buildSongs();render();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{})})();
+async function chkVer(){try{const r=await fetch("index.html?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const VER="([^"]+)"/);if(m&&m[1]!==VER)$("#upd").style.display="block"}catch(_){}}
+$("#upd").onclick=async()=>{try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)));const rg=await navigator.serviceWorker.getRegistrations();await Promise.all(rg.map(x=>x.unregister()))}catch(_){}location.reload()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)chkVer()});setTimeout(chkVer,2500);
 window.__lite={openSong,get CUR(){return CUR},setSheets:async o=>{SH=o;buildSongs();render()}};
 </script></body></html>
