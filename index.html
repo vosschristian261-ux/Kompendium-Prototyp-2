@@ -53,9 +53,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 #isheet{padding:6px 8px 4px 12px!important}
 #back{right:auto;left:calc(var(--lb)/2 - 15px);top:8px}
 #lt{display:flex;position:absolute;left:0;width:var(--lb);top:46px;bottom:10px;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
-#lt{gap:5px}
-#lt span.cp{font-size:12px;color:#8a5a2b;order:-1}
-#lt span{writing-mode:vertical-rl;transform:rotate(180deg);max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:1.1;color:#2a1d12}
+#lt span{writing-mode:vertical-rl;transform:rotate(180deg);overflow:hidden;color:#2a1d12}
+#lt span.ti{max-height:118px;max-width:40px;font-size:16px;line-height:1.05;text-overflow:ellipsis}
+#lt span.ti.m{font-size:13px}#lt span.ti.l{font-size:11.5px}
+#lt span.cp{position:absolute;left:50%;top:4px;margin-left:-8px;max-height:78px;font-size:12px;line-height:1.1;color:#8a5a2b;white-space:nowrap}
 }
 #fi{display:none}
 #upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:30;display:none;border:0;background:#C96A2B;color:#fff;font:inherit;font-size:14px;padding:10px 18px;border-radius:20px;box-shadow:0 4px 14px #0005}
@@ -133,7 +134,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.1.5";
+const VER="0.1.6";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -333,7 +334,7 @@ function fit(){const zl=$("#zl"),sh=zl.firstChild;if(!sh||!$("#reader").classLis
   if(f<8.5){const M=ipdModel(sh),box=ipdBox(sh),b2={W:box.W,H:1e5,gap:box.gap};ipdApply(sh,M,b2,13,1,false,true);sh.style.overflowY="auto";sh.style.overflowX="hidden";sh.querySelectorAll(".col").forEach(c=>{c.style.height="auto"});sh.dataset.sc="1";ipdW1(sh)}}
 async function openSong(i){
   const s=CUR[i];if(!s)return;POS=i;
-  const zl=$("#zl");zl.innerHTML="";const sh=document.createElement("div");sh.id="isheet";sh.className="icol fl"+(land()?" nott":"");sh.innerHTML=sheetHtml(s);$("#lt .ti").textContent=s.t;$("#lt .cp").textContent=CAPO;
+  const zl=$("#zl");zl.innerHTML="";const sh=document.createElement("div");sh.id="isheet";sh.className="icol fl"+(land()?" nott":"");sh.innerHTML=sheetHtml(s);const ti=$("#lt .ti");ti.textContent=s.t;ti.className="ti"+(s.t.length>26?" l":s.t.length>13?" m":"");$("#lt .cp").textContent=CAPO;
   sh.querySelectorAll(".sec.cbk").forEach(x=>{const q=x.closest(".blk");if(q)q.classList.add("cb")});ipdW1(sh,true);zl.appendChild(sh);
   $("#reader").classList.add("on");
   try{await document.fonts.load('600 20px LexendLK')}catch(_){}
