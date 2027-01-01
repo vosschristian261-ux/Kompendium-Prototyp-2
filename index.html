@@ -44,11 +44,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 #back{position:absolute;z-index:3;right:max(6px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));width:30px;height:30px;border-radius:15px;border:0;background:#2F4A36b3;color:#fff;font-size:14px;font-family:inherit;padding:0}
 #isheet .ttl{padding-right:36px}
 #isheet.nott .ttl{display:none}
+#isheet .ln,#isheet .cr{position:relative}
+#isheet .lab{position:absolute;right:6px;top:-.55em;font-size:.6em;font-weight:800;line-height:1;padding:.18em .55em;border-radius:999px;background:#fff8;color:#3a2a18;border:1px solid #0002;text-indent:0;z-index:2}
+#isheet .lab.t-ch{background:#ffe23a}#isheet .lab.t-v{background:#cfe0f7}#isheet .lab.t-pre{background:#bfe6b9}#isheet .lab.t-br{background:#dcc8f2}#isheet .lab.t-out{background:#bfe4e6}
+#isheet .ttl .cp{font-size:.7em;color:#8a5a2b;margin-left:10px}
 @media (orientation:landscape){
 #zl{left:var(--lb);right:0;top:0;bottom:0}
-#isheet{padding:4px max(10px,env(safe-area-inset-right)) 8px 6px!important}
+#isheet{padding:6px 8px 4px 12px!important}
 #back{right:auto;left:calc(var(--lb)/2 - 15px);top:8px}
 #lt{display:flex;position:absolute;left:0;width:var(--lb);top:46px;bottom:10px;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+#lt{gap:5px}
+#lt span.cp{font-size:12px;color:#8a5a2b;order:-1}
 #lt span{writing-mode:vertical-rl;transform:rotate(180deg);max-height:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:1.1;color:#2a1d12}
 }
 #fi{display:none}
@@ -56,7 +62,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 #isheet .ttl{white-space:nowrap}
 #isheet{position:absolute;inset:0;background:#F4EAD5;color:#2a1d12;overflow-x:auto;overflow-y:hidden;column-gap:22px;column-fill:auto;column-rule:1px solid #d8c7a455;padding:4px calc(env(safe-area-inset-right) + 12px) 4px calc(env(safe-area-inset-left) + 12px);font-size:var(--fs,20px);line-height:1.2;-webkit-user-select:none;user-select:none;text-align:left}
 #isheet.bal{column-fill:balance}
-#isheet .blk{margin:0 0 .5em}
+#isheet .blk{margin:0 0 .42em}
 #isheet.kw .blk{break-inside:avoid}
 #isheet .blk.cb{break-before:column}
 #isheet .ln,#isheet .cr,#isheet .kp{break-inside:avoid}
@@ -112,8 +118,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 #isheet.nl{display:flex;align-items:stretch;overflow:hidden;column-count:auto!important;column-gap:0!important;gap:0!important}
 #isheet .col{flex:none;min-width:0;position:relative;height:100%}
 #isheet .col.mc{height:auto}
-#isheet .col+.col{margin-left:22px}
-#isheet .col+.col::before{content:"";position:absolute;left:-11px;top:0;bottom:0;border-left:1px solid #d8c7a455}
+#isheet .col+.col{margin-left:12px}
+#isheet .col+.col::before{content:"";position:absolute;left:-6px;top:0;bottom:0;border-left:1px solid #d8c7a455}
 #isheet .col.mc::before{display:none}
 #isheet .ttl{white-space:normal}
 </style></head><body>
@@ -122,12 +128,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
   <div id="list"></div>
   <div id="abc"></div>
 </div>
-<div id="reader"><div id="lt"><span></span></div><div id="zl"></div><button id="back" aria-label="Zurück">✕</button></div>
+<div id="reader"><div id="lt"><span class="ti"></span><span class="cp"></span></div><div id="zl"></div><button id="back" aria-label="Zurück">✕</button></div>
 <input id="fi" type="file">
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.1.3";
+const VER="0.1.4";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -255,7 +261,7 @@ function ipdBuild(sh,M,cols,cw,n){
   for(let i=cols.length;i<n;i++){const col=document.createElement("div");col.className="col";col.style.width=cw+"px";sh.appendChild(col)}}
 function ipdVis(sh){const r=sh.getBoundingClientRect(),sc=(sh.offsetWidth?r.width/sh.offsetWidth:1)||1,vw=Math.min(window.innerWidth||1e5,document.documentElement.clientWidth||1e5,(window.visualViewport&&window.visualViewport.width)||1e5);
   return Math.max(50,(vw-r.left)/sc)}
-function ipdBox(sh){const cs=getComputedStyle(sh);return{W:sh.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H:sh.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),gap:22}}
+function ipdBox(sh){const cs=getComputedStyle(sh);return{W:sh.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H:sh.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),gap:12}}
 function ipdStale(sh){const n=+sh.dataset.n||0,cs=[...sh.children].filter(c=>c.classList.contains("col"));if(!n||cs.length!==n)return false;const b=ipdBox(sh),tot=cs.reduce((a,c)=>a+c.offsetWidth,0)+(n-1)*b.gap;return Math.abs(tot-b.W)>3}
 function ipdOver(sh){if(sh.classList.contains("nl")&&(sh.scrollWidth>sh.clientWidth+2||ipdStale(sh)))return true;return[...sh.children].some(c=>c.classList.contains("col")&&(c.scrollHeight>c.clientHeight+2||c.scrollWidth>c.clientWidth+2))}
 /* Hauptrechnung: gibt {f,n,frei,Hb} zurueck und baut das Blatt */
@@ -301,24 +307,31 @@ function ipdW1(sh,pre){if(!sh)return;const els=[...sh.querySelectorAll(".ln,.cr"
 /* ---- Anzeige ---- */
 function sheetHtml(s){
   const d=SH[s.k],it=ipdPrep(ipdDecode(d[1]));let k=0;if(it[0]&&it[0].plain)k=1;
-  let h="",blk="",keep=0,kp="",curT="",lastS="";
-  const add=x=>{if(keep>0){kp+=x;keep--;if(keep===0){blk+='<div class="kp">'+kp+'</div>';kp=""}}else blk+=x};
+  let h="",blk="",keep=0,kp="",curT="",lastS="",pend="";CAPO="";
+  const add=x=>{if(pend){x=x.replace(/<\/(p|div)>$/,pend+"</$1>");pend=""}if(keep>0){kp+=x;keep--;if(keep===0){blk+='<div class="kp">'+kp+'</div>';kp=""}}else blk+=x};
   const flush=()=>{if(kp){blk+='<div class="kp">'+kp+'</div>';kp="";keep=0}if(blk){h+='<div class="blk">'+blk+'</div>';blk=""}};
   const cls=(x,vb)=>x.hl?" hl "+ihc(curT||lastS):(curT==="t-v"||x.vb?" vbg":curT==="t-out"?" vbg tbo":curT==="t-int"?" vbg tbi":"");
   for(let n=k;n<it.length;n++){const x=it[n];
     if(x.k==="blank"){flush();curT="";continue}
-    if(x.k==="sec"){flush();const T=x.ty||ipdSecType(x.t);curT=T;lastS=T;kp='<div class="sec '+T+(x.cb?" cbk":"")+(x.hl&&T==="t-ch"?" hl":"")+'">'+ipdEsc(x.t)+(x.rep?ibadge(x.rep):"")+"</div>";keep=2;continue}
+    if(x.k==="sec"){flush();const T=x.ty||ipdSecType(x.t);curT=T;lastS=T;if(/^capo/i.test(x.t)){CAPO=x.t.replace(/^capo\s*/i,"Capo ");continue}pend='<span class="lab '+T+'">'+ipdEsc(abbr(x.t))+(x.rep?"×"+x.rep:"")+"</span>";keep=2;continue}
     if(x.k==="crow"){add('<div class="cr'+cls(x)+'">'+x.cc.map(tk=>typeof tk==="object"?ibadge(tk.rep):ipdEsc(tk)).join(" ")+(x.rep?ibadge(x.rep):"")+"</div>");continue}
     add('<p class="ln'+cls(x)+'" style="margin-top:0">'+ipdLine(x.segs)+(x.rep?" "+ibadge(x.rep):"")+"</p>")}
   flush();
-  return '<div class="ttl"><b>'+ipdEsc(s.t)+"</b><span></span></div>"+h}
+  return '<div class="ttl"><b>'+ipdEsc(s.t)+"</b>"+(CAPO?'<span class="cp">'+ipdEsc(CAPO)+"</span>":"<span></span>")+"</div>"+h}
+let CAPO="";
+const abbr=t=>{t=String(t).trim().replace(/^wdh\.?\s*/i,"");let m;
+  if(m=t.match(/^(verse|vers|strophe)\s*(\d+)?/i))return"V"+(m[2]||"");
+  if(/^pre/i.test(t))return"PC";if(/^post/i.test(t))return"PO";
+  if(/^(chorus|refrain|refr|kehrreim)/i.test(t))return"C";
+  if(/^bridge/i.test(t))return"B";if(/^intro/i.test(t))return"I";if(/^outro|^coda|^schluss/i.test(t))return"O";
+  if(/^solo/i.test(t))return"S";if(/^inter|^instr|^zwisch/i.test(t))return"Z";return t.length>4?t.slice(0,3):t};
 let POS=-1;const land=()=>matchMedia('(orientation:landscape)').matches;
 function fit(){const zl=$("#zl"),sh=zl.firstChild;if(!sh||!$("#reader").classList.contains("on"))return;sh.classList.toggle("nott",land());sh.style.overflowY="hidden";ipdFit0(zl,1);ipdW1(sh);
   const f=parseFloat(sh.style.getPropertyValue("--fs"))||0;
   if(f<8.5){const M=ipdModel(sh),box=ipdBox(sh),b2={W:box.W,H:1e5,gap:box.gap};ipdApply(sh,M,b2,13,1,false,true);sh.style.overflowY="auto";sh.style.overflowX="hidden";sh.querySelectorAll(".col").forEach(c=>{c.style.height="auto"});sh.dataset.sc="1";ipdW1(sh)}}
 async function openSong(i){
   const s=CUR[i];if(!s)return;POS=i;
-  const zl=$("#zl");zl.innerHTML="";const sh=document.createElement("div");sh.id="isheet";sh.className="icol fl"+(land()?" nott":"");$("#lt span").textContent=s.t;sh.innerHTML=sheetHtml(s);
+  const zl=$("#zl");zl.innerHTML="";const sh=document.createElement("div");sh.id="isheet";sh.className="icol fl"+(land()?" nott":"");sh.innerHTML=sheetHtml(s);$("#lt .ti").textContent=s.t;$("#lt .cp").textContent=CAPO;
   sh.querySelectorAll(".sec.cbk").forEach(x=>{const q=x.closest(".blk");if(q)q.classList.add("cb")});ipdW1(sh,true);zl.appendChild(sh);
   $("#reader").classList.add("on");
   try{await document.fonts.load('600 20px LexendLK')}catch(_){}
