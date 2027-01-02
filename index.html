@@ -201,7 +201,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.5.5";
+const VER="0.5.6";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -421,7 +421,7 @@ const abbr=t=>{t=String(t).trim();const w=/^wdh\.?\s*/i.test(t)?"W":"";t=t.repla
   if(/^bridge/i.test(t))return"B";if(/^intro/i.test(t))return"I";if(/^outro|^coda|^schluss/i.test(t))return"O";
   if(/^solo/i.test(t))return"S";if(/^inter|^instr|^zwisch/i.test(t))return"Z";return t.length>4?t.slice(0,3):t};
 const wbGet=()=>{let v=NaN;try{v=parseInt(localStorage.getItem('lkl-wb'))}catch(_){}return isNaN(v)?(navigator.standalone?0:62):v};
-function fixH(){try{const E=document.documentElement;E.style.setProperty('--IW',innerWidth+'px');E.style.setProperty('--IH',innerHeight+'px');E.classList.toggle('web',!navigator.standalone);E.style.setProperty('--wbu',wbGet()+'px');if(!navigator.standalone){E.style.removeProperty('--H');return}const P=innerHeight>innerWidth,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height),H=P?a:b;if(H>innerHeight)E.style.setProperty("--H",H+"px");else E.style.removeProperty("--H")}catch(_){}}
+function fixH(){try{const E=document.documentElement;E.style.setProperty('--IW',innerWidth+'px');E.style.setProperty('--IH',innerHeight+'px');E.classList.toggle('web',!navigator.standalone);E.style.setProperty('--wbu',wbGet()+'px');E.style.removeProperty('--H')}catch(_){}}
 fixH();
 let POS=-1;const land=()=>matchMedia('(orientation:landscape)').matches;
 function fit(){const R=$("#reader");R.classList.add("nr");try{fit1()}finally{R.classList.remove("nr")}}
