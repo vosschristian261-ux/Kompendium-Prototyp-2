@@ -190,18 +190,22 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 @media (orientation:portrait){#ok{right:max(46px,calc(env(safe-area-inset-right) + 46px));top:calc(env(safe-area-inset-top) + 4px)}}
 :root{--wb:var(--wbu,62px)}
 .wbb{border:0;background:var(--green);color:#F6EBD6;width:34px;height:34px;border-radius:17px;font:inherit;font-size:18px;padding:0}
+#reader .nvb{position:absolute;z-index:5;width:44px;height:44px;border-radius:22px;border:0;background:#2F4A36;color:#F6EBD6;font:inherit;font-size:28px;line-height:1;padding:0 0 4px;box-shadow:0 2px 8px #0005;opacity:.8}
+@media (orientation:landscape){#nx{bottom:44px}#pv{bottom:84px}#reader .nvb{width:34px;height:34px;border-radius:17px;left:calc(var(--lb)/2 - 17px);font-size:24px;opacity:.85}}
+@media (orientation:portrait){#nx{right:14px;bottom:calc(var(--dh,118px) + var(--kb,0px) + var(--wb,0px) + 14px)}#pv{left:14px;bottom:calc(var(--dh,118px) + var(--kb,0px) + var(--wb,0px) + 14px)}}
+html.kb #reader .nvb{display:none}
 </style></head><body>
 <div id="home">
   <div id="hhead"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c9 10 17 19 17 32a17 17 0 0 1-34 0C15 24 24 16 32 4z" fill="#C96A2B"/><path d="M32 30c5 6 9 10 9 16a9 9 0 0 1-18 0c0-6 4-10 9-16z" fill="#E9B44C"/></svg><div class="ht"><b>Kompendium Lite</b><span id="cnt"></span></div><button id="fbh" aria-label="Feedback">✎</button><button id="imt">Test</button><button id="imp">Sheets</button></div>
   <div id="flt"></div><div id="wrap"><div id="abc"></div><div id="list"></div></div>
   <div id="dock"><svg viewBox="0 0 24 24" fill="none" stroke="#F6EBD6" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="text" placeholder="Lied suchen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="qx" aria-label="Leeren">✕</button></div>
 </div>
-<div id="reader"><div id="lt"><span class="ti"></span><span class="cp"></span></div><div id="zl"></div><button id="md" aria-label="Zeilen zusammenziehen">¶</button><button id="ok" aria-label="Haken: auf dem iPhone getestet">✓</button><button id="stp" aria-label="Teststatus"></button><button id="tw" aria-label="Test oder Original"></button><div id="fdk"><div id="dch"><button>Akkord</button><button>Text</button><button>Fehlt</button><button>Reihenfolge</button><button>Sonst.</button></div><textarea id="dn" rows="2" placeholder="Feedback zu diesem Lied … (wird automatisch gespeichert)"></textarea><div class="dr"><span id="dc"></span><button class="alt" id="dx">Leeren</button><button class="alt" id="dl">Alle</button><button id="dk">Kopieren</button><button id="ds">Teilen</button></div></div><button id="back" aria-label="Zurück">✕</button></div>
+<div id="reader"><div id="lt"><span class="ti"></span><span class="cp"></span></div><div id="zl"></div><button id="pv" class="nvb" aria-label="Vorheriges Lied">‹</button><button id="nx" class="nvb" aria-label="Nächstes Lied">›</button><button id="md" aria-label="Zeilen zusammenziehen">¶</button><button id="ok" aria-label="Haken: auf dem iPhone getestet">✓</button><button id="stp" aria-label="Teststatus"></button><button id="tw" aria-label="Test oder Original"></button><div id="fdk"><div id="dch"><button>Akkord</button><button>Text</button><button>Fehlt</button><button>Reihenfolge</button><button>Sonst.</button></div><textarea id="dn" rows="2" placeholder="Feedback zu diesem Lied … (wird automatisch gespeichert)"></textarea><div class="dr"><span id="dc"></span><button class="alt" id="dx">Leeren</button><button class="alt" id="dl">Alle</button><button id="dk">Kopieren</button><button id="ds">Teilen</button></div></div><button id="back" aria-label="Zurück">✕</button></div>
 <input id="fi" type="file"><input id="ft" type="file" style="display:none">
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.5.7";
+const VER="0.5.8";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -451,13 +455,13 @@ async function openSong(i){
 function chk(){const sh=$("#isheet");if(!sh||sh.dataset.sc||!$("#reader").classList.contains("on"))return;if(ipdOver(sh))fit()}
 function toggleMode(){const s=CUR[POS];if(!s)return;const m=CURM?0:1,ov=LS.get('lkl-md');ov[s.k]=m;LS.set('lkl-md',ov);build(s,m);CURM=m;mdBtn();$('#lt .cp').textContent=CAPO;fit();toast(m?'Zeilen zusammengezogen':'Verszeilen',1200);setTimeout(chk,300)}
 function closeSong(){$("#reader").classList.remove("on");$("#zl").innerHTML="";POS=-1;if(SONGS.some(x=>x.tst)){const y=$("#list").scrollTop;render();$("#list").scrollTop=y;if(FILT==="o"&&!SONGS.some(x=>x.tst&&!doneOf(x)))toast("Alle Testlieder bearbeitet – jetzt Feedback senden",3500)}}
-function step(d){const j=POS+d;if(j<0||j>=CUR.length){toast(d>0?"Ende der Liste":"Anfang der Liste",1200);return}openSong(j)}
+function step(d){const j=POS+d;if(j<0||j>=CUR.length){toast(d>0?"Ende der Liste":"Anfang der Liste",1200);return}openSong(j).then(()=>{const z=$("#zl");z.scrollTop=0;try{z.animate([{transform:"translateX("+(d>0?"48px":"-48px")+")",opacity:0},{transform:"none",opacity:1}],{duration:220,easing:"ease-out"})}catch(_){}})}
 /* ---- Bedienung ---- */
 $("#list").addEventListener("click",e=>{const r=e.target.closest(".row");if(r){$("#q").blur();openSong(+r.dataset.i)}});
 $("#q").addEventListener("input",render);
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")$("#q").blur()});
 $("#qx").onclick=()=>{$("#q").value="";render();$("#q").focus()};
-$("#back").onclick=closeSong;$("#md").onclick=toggleMode;
+$("#back").onclick=closeSong;$("#nx").onclick=()=>step(1);$("#pv").onclick=()=>step(-1);$("#md").onclick=toggleMode;
 
 function twinOf(s){return SONGS.find(x=>s.tst?(!x.tst&&x.k===s.tk):(x.tst&&x.tk===s.k))}
 function stSync(){const sg=POS>=0?CUR[POS]:null,a=$("#stp"),t=$("#tw");if(!sg){return}
@@ -494,7 +498,7 @@ function fbOpen(){fbClose();cx=fbCtx();const key=cx?cx.k:"_allg",rd=!!cx&&land()
   fbCount();fbList();if(!(LS.get(FBK)[key]||{}).txt)setTimeout(()=>n.focus(),80)}
 function fbClose(){const p=$("#fbp");if(p)p.remove();cx=null;fbDock(true)}
 function fbDock(force){const n=$("#dn");if(!n)return;const sg=POS>=0?CUR[POS]:null,k=sg?sg.k:"";if(!force&&document.activeElement===n&&n.dataset.k===k)return;n.dataset.k=k;n.value=sg?(LS.get(FBK)[k]||{}).txt||"":"";fbCount()}
-function kbSync(){try{const v=window.visualViewport;if(!v)return;const kb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));document.documentElement.style.setProperty("--kb",kb+"px");if(kb>40)document.documentElement.style.setProperty("--wb","0px");else document.documentElement.style.removeProperty("--wb");const d=$("#fdk");if(d&&d.offsetHeight)document.documentElement.style.setProperty("--dh",d.offsetHeight+"px")}catch(_){}}
+function kbSync(){try{const v=window.visualViewport;if(!v)return;const kb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));document.documentElement.style.setProperty("--kb",kb+"px");document.documentElement.classList.toggle("kb",kb>40);if(kb>40)document.documentElement.style.setProperty("--wb","0px");else document.documentElement.style.removeProperty("--wb");const d=$("#fdk");if(d&&d.offsetHeight)document.documentElement.style.setProperty("--dh",d.offsetHeight+"px")}catch(_){}}
 if(window.visualViewport)visualViewport.addEventListener("resize",kbSync);
 $("#dn").oninput=()=>{const c=fbCtx();if(c)fbSave(c,$("#dn").value)};$("#dn").onfocus=()=>setTimeout(kbSync,300);$("#dn").onblur=()=>setTimeout(kbSync,300);
 function fbClear(){const c=fbCtx()||cx;if(!c)return;const n=$("#dn"),m=$("#fbn");if(n)n.value="";if(m)m.value="";fbSave(c,"");toast("Textfeld geleert",1200)}
@@ -511,7 +515,7 @@ abc.addEventListener("pointermove",e=>{if(abcOn)abcAt(e.clientX,e.clientY)});
 abc.addEventListener("pointerup",()=>abcOn=false);abc.addEventListener("pointercancel",()=>abcOn=false);
 let sx=0,sy=0,st=0;
 $("#reader").addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
-$("#reader").addEventListener("touchend",e=>{const t=e.changedTouches[0],P=innerHeight>innerWidth,dx=P?t.clientY-sy:t.clientX-sx,dy=P?sx-t.clientX:t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2&&Date.now()-st<700)step(dx<0?1:-1)},{passive:true});
+$("#reader").addEventListener("touchend",e=>{const t=e.changedTouches[0],P=innerHeight>innerWidth,dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2&&Date.now()-st<700)step(dx<0?1:-1)},{passive:true});
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fixH();kbSync();{const L=land();if(L!==LAST){LAST=L;if(POS>=0&&$("#reader").classList.contains("on")){openSong(POS);return}}}const sh=$("#isheet");if(sh){sh.dataset.n="";fit()}},150)});
 addEventListener("orientationchange",()=>setTimeout(()=>{const sh=$("#isheet");if(sh){fit()}},350));
 $("#fi").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
