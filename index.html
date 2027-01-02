@@ -39,12 +39,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 .bk.cs{background:#C96A2B1f;color:#9a4a16}
 #abc{position:absolute;left:max(4px,0px);top:6px;bottom:6px;width:28px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-size:11px;color:var(--green);touch-action:none;user-select:none;-webkit-user-select:none;z-index:3}
 #abc span{line-height:1;padding:0 6px}
-#dock{margin:6px 12px calc(env(safe-area-inset-bottom) + 10px);background:var(--green);border-radius:20px;padding:8px 10px 8px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px #0005}
+#dock{margin:6px 12px calc(env(safe-area-inset-bottom) + 10px + var(--wb,0px));background:var(--green);border-radius:20px;padding:8px 10px 8px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px #0005}
 #dock svg{flex:none;width:20px;height:20px;opacity:.75}
 #q{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border-radius:14px;border:0;background:var(--cream);color:var(--ink);outline:0;-webkit-appearance:none}
 #qx{display:none;border:0;background:#ffffff26;color:#fff;width:36px;height:36px;border-radius:18px;font-size:16px;font-family:inherit}
 #dock.has #qx{display:block}
-html.web #dock{margin-bottom:calc(env(safe-area-inset-bottom) + 66px)}
 @media (orientation:landscape){
 #hhead{padding-top:max(env(safe-area-inset-top),6px);padding-bottom:6px}
 #hhead .ht span{display:none}#hhead .ht b{font-size:16px}#hhead svg{width:24px;height:24px}#imp{height:30px}
@@ -189,7 +188,8 @@ html.web #dock{margin-bottom:calc(env(safe-area-inset-bottom) + 66px)}
 #ok{display:none;position:absolute;z-index:5;width:34px;height:34px;border-radius:17px;border:0;background:#e3b01f;color:#2b2308;font-size:18px;font-weight:800;padding:0;box-shadow:0 2px 6px #0004}
 @media (orientation:landscape){#ok{display:none!important}}
 @media (orientation:portrait){#ok{right:max(46px,calc(env(safe-area-inset-right) + 46px));top:calc(env(safe-area-inset-top) + 4px)}}
-html.web{--wb:62px}
+:root{--wb:var(--wbu,62px)}
+.wbb{border:0;background:var(--green);color:#F6EBD6;width:34px;height:34px;border-radius:17px;font:inherit;font-size:18px;padding:0}
 </style></head><body>
 <div id="home">
   <div id="hhead"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c9 10 17 19 17 32a17 17 0 0 1-34 0C15 24 24 16 32 4z" fill="#C96A2B"/><path d="M32 30c5 6 9 10 9 16a9 9 0 0 1-18 0c0-6 4-10 9-16z" fill="#E9B44C"/></svg><div class="ht"><b>Kompendium Lite</b><span id="cnt"></span></div><button id="fbh" aria-label="Feedback">✎</button><button id="imt">Test</button><button id="imp">Sheets</button></div>
@@ -201,7 +201,7 @@ html.web{--wb:62px}
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.5.3";
+const VER="0.5.4";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -247,8 +247,8 @@ function render(){
     let sub="";if(hits&&hits.includes(s)){const ix=s.tl.toLowerCase().indexOf(q.toLowerCase());sub="<small>"+(ix>=0?esc(s.tl.slice(Math.max(0,ix-20),ix+50)):"im Text")+"</small>"}
     h+='<div class="row b-'+s.b+'" data-i="'+i+'"><div class="t">'+t+sub+'</div><span class="bk '+s.b+'">'+(s.b==="cs"?"Sammlung":"2018")+'</span>'+(s.tst?'<span class="stp s'+stOf(s)+'" data-t="'+i+'">Test'+(fbHas(s)?' ✎':'')+'</span>':"")+'</div>'});
   if(!rows.length)h='<div style="padding:24px;text-align:center;color:var(--green)">Nichts gefunden.</div>';
-  if(SONGS.length&&!nq)h+='<div style="text-align:center;font-size:11px;color:var(--green);opacity:.6;padding:14px 0">Version '+VER+'</div>';
-  box.innerHTML=h;box.querySelectorAll(".stp").forEach(x=>x.onclick=e=>{e.stopPropagation();stNext(CUR[+x.dataset.t])});
+  if(SONGS.length&&!nq)h+='<div id="ver" style="text-align:center;font-size:11px;color:var(--green);padding:14px 0"><span style="opacity:.6">Version '+VER+'</span><div id="wbr" style="margin-top:8px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px"><span>Rand unten</span><button class="wbb" data-d="-8">−</button><b id="wbv">'+wbGet()+'</b><button class="wbb" data-d="8">+</button></div></div>';
+  box.innerHTML=h;box.querySelectorAll(".wbb").forEach(b=>b.onclick=()=>{const v=Math.max(0,Math.min(160,wbGet()+ +b.dataset.d));localStorage.setItem('lkl-wb',v);$('#wbv').textContent=v;fixH()});box.querySelectorAll(".stp").forEach(x=>x.onclick=e=>{e.stopPropagation();stNext(CUR[+x.dataset.t])});
   $("#abc").style.display=nq?"none":"flex";
   if(!nq){const have=new Set(rows.map(L0));$("#abc").innerHTML=[..."#ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c=>'<span data-l="'+c+'" style="opacity:'+(have.has(c)?1:.25)+'">'+c+'</span>').join("")}}
 function stNext(s){if(!s||!s.tst)return;const c=stOf(s);if(c===2){toast("Grün wird nur am iPad gesetzt");return}const o=LS.get('lkl-st');o[s.tk]=c?0:1;LS.set('lkl-st',o);if(o[s.tk]===1){toast("Haken gesetzt – Lied ist aus der Testliste (unter „gelb“ wiederzufinden)",3200);if(POS>=0&&$("#reader").classList.contains("on")){closeSong();return}}else toast("Status: rot");render();stSync()}
@@ -420,7 +420,8 @@ const abbr=t=>{t=String(t).trim();const w=/^wdh\.?\s*/i.test(t)?"W":"";t=t.repla
   if(/^(chorus|refrain|refr|kehrreim)/i.test(t))return w+"C";
   if(/^bridge/i.test(t))return"B";if(/^intro/i.test(t))return"I";if(/^outro|^coda|^schluss/i.test(t))return"O";
   if(/^solo/i.test(t))return"S";if(/^inter|^instr|^zwisch/i.test(t))return"Z";return t.length>4?t.slice(0,3):t};
-function fixH(){try{const E=document.documentElement;E.style.setProperty('--IW',innerWidth+'px');E.style.setProperty('--IH',innerHeight+'px');E.classList.toggle('web',!navigator.standalone);if(!navigator.standalone)return;const P=innerHeight>innerWidth,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height),H=P?a:b;if(H>innerHeight)document.documentElement.style.setProperty("--H",H+"px");else document.documentElement.style.removeProperty("--H")}catch(_){}}
+const wbGet=()=>{let v=NaN;try{v=parseInt(localStorage.getItem('lkl-wb'))}catch(_){}return isNaN(v)?(navigator.standalone?0:62):v};
+function fixH(){try{const E=document.documentElement;E.style.setProperty('--IW',innerWidth+'px');E.style.setProperty('--IH',innerHeight+'px');E.classList.toggle('web',!navigator.standalone);E.style.setProperty('--wbu',wbGet()+'px');if(!navigator.standalone){E.style.removeProperty('--H');return}const P=innerHeight>innerWidth,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height),H=P?a:b;if(H>innerHeight)E.style.setProperty("--H",H+"px");else E.style.removeProperty("--H")}catch(_){}}
 fixH();
 let POS=-1;const land=()=>matchMedia('(orientation:landscape)').matches;
 function fit(){const R=$("#reader");R.classList.add("nr");try{fit1()}finally{R.classList.remove("nr")}}
