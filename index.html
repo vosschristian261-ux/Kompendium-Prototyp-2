@@ -61,7 +61,6 @@ html.web #dock{margin-bottom:calc(env(safe-area-inset-bottom) + 66px)}
 :root{--lb:min(max(env(safe-area-inset-left),46px),58px)}
 #zl{position:absolute;left:0;right:0;top:env(safe-area-inset-top);bottom:max(0px,calc(env(safe-area-inset-bottom) - 16px))}
 #lt{display:none}
-@media (orientation:portrait){:root{--lb:58px}#reader{inset:auto;left:0;top:0;width:var(--H,var(--IH,100dvh));height:var(--IW,100vw);transform-origin:0 0;transform:translateX(var(--IW,100vw)) rotate(90deg);touch-action:manipulation}#reader.nr{transform:none}#isheet{padding-right:24px!important}}
 #back{position:absolute;z-index:3;right:max(6px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));width:30px;height:30px;border-radius:15px;border:0;background:#2F4A36b3;color:#fff;font-size:14px;font-family:inherit;padding:0}
 #md{position:absolute;z-index:3;right:max(42px,calc(env(safe-area-inset-right) + 36px));top:max(6px,env(safe-area-inset-top));width:30px;height:30px;border-radius:15px;border:0;background:#2F4A36b3;color:#fff;font-size:16px;font-family:inherit;padding:0}
 #md.on{background:#C96A2B}
@@ -148,7 +147,6 @@ html.web #dock{margin-bottom:calc(env(safe-area-inset-bottom) + 66px)}
 
 #fbh{border:0;background:#ffffff22;color:#F6EBD6;width:36px;height:36px;border-radius:18px;font:inherit;font-size:17px;padding:0;position:relative;flex:none}
 #fbh[data-n]::after{content:attr(data-n);position:absolute;right:-3px;top:-4px;min-width:17px;height:17px;border-radius:9px;background:#C96A2B;color:#fff;font-size:11px;line-height:17px;text-align:center;padding:0 3px}
-#fbb{position:absolute;z-index:3;left:calc(var(--lb)/2 - 15px);bottom:6px;width:30px;height:30px;border-radius:15px;border:0;background:#2F4A36b3;color:#fff;font-size:15px;font-family:inherit;padding:0}
 #fbp{position:fixed;inset:0;z-index:60;background:#0007;display:flex;align-items:flex-start;justify-content:flex-start;padding:8px}
 #fbp.in{position:absolute;left:var(--lb)}
 .fbc{background:var(--cream);color:var(--ink);border-radius:16px;padding:10px 12px;width:min(620px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px #0007}
@@ -160,23 +158,53 @@ html.web #dock{margin-bottom:calc(env(safe-area-inset-bottom) + 66px)}
 #fbls{overflow-y:auto;max-height:130px;display:none;border-top:1px solid #0002;padding-top:6px}
 .fbi{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:4px 0;border-bottom:1px solid #0001}.fbi div{flex:1;min-width:0}.fbi b{display:block;font-size:12px}.fbi.sent{opacity:.5}
 .fbi button{border:0;background:none;font-size:16px;color:#a33;padding:2px 6px}
+
+#fdk{display:none}
+@media (orientation:portrait){
+#reader{touch-action:manipulation}
+#lt,#back{right:auto;left:max(8px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 6px);z-index:5}
+#md{right:max(8px,env(safe-area-inset-right));left:auto;top:calc(env(safe-area-inset-top) + 6px);z-index:5}
+#zl{left:0;right:0;top:calc(env(safe-area-inset-top) + 44px);bottom:calc(var(--dh,118px) + var(--kb,0px))}
+#isheet{padding:4px 10px 12px!important}
+#isheet .ttl{padding-left:36px}
+#fdk{display:flex;position:absolute;left:0;right:0;bottom:var(--kb,0px);z-index:6;flex-direction:column;gap:6px;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);background:var(--cream);border-top:1px solid #0002;box-shadow:0 -6px 16px #0003}
+#fdk textarea{font:inherit;font-size:16px;border:1px solid #0002;border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);resize:none;width:100%;box-sizing:border-box;outline:0;-webkit-appearance:none}
+#fdk .dr{display:flex;align-items:center;gap:8px}#fdk .dr span{flex:1;font-size:12px;color:var(--grey)}
+#fdk .dr button{border:0;border-radius:14px;background:var(--green);color:#F6EBD6;font:inherit;font-size:13px;padding:7px 12px}#fdk .dr button.alt{background:#2F4A3622;color:var(--green)}
+}
+
+#flt{display:none;gap:6px;padding:6px 12px;overflow-x:auto;background:#0000;flex:none}
+#flt button{flex:none;border:0;border-radius:14px;padding:6px 12px;font:inherit;font-size:13px;background:#2F4A3620;color:var(--green)}
+#flt button.on{background:var(--green);color:#F6EBD6}
+#flt button.c0.on,.stp.s0,#stp.s0,#tw.s0{background:#c0392b;color:#fff}#flt button.c1.on,.stp.s1,#stp.s1,#tw.s1{background:#e3b01f;color:#2b2308}#flt button.c2.on,.stp.s2,#stp.s2,#tw.s2{background:#2e9e55;color:#fff}
+.stp{font-size:11px;padding:3px 9px;border-radius:9px;flex:none}
+#imt{border:0;background:#ffffff22;color:#F6EBD6;height:36px;padding:0 12px;border-radius:18px;font:inherit;font-size:13px;flex:none}
+#stp,#tw{display:none;position:absolute;z-index:5;border:0;border-radius:15px;font:inherit;font-size:13px;height:30px;padding:0 12px}
+#tw.to{background:#2F4A36b3;color:#fff}
+#dch{display:none;gap:6px;overflow-x:auto}#dch button{flex:none;border:0;border-radius:12px;padding:5px 10px;font:inherit;font-size:13px;background:#C96A2B22;color:#9a4a16}
+#isheet .mk{outline:2px solid #e0a000;outline-offset:1px;background:#ffe9a8aa!important;border-radius:4px}
+@media (orientation:landscape){#tw{left:calc(var(--lb)/2 - 15px);bottom:6px;width:30px;padding:0;font-size:9px;line-height:1.1}#stp{display:none!important}#imt{height:30px}}
+@media (orientation:portrait){#stp{left:48px;top:calc(env(safe-area-inset-top) + 6px)}#tw{left:172px;top:calc(env(safe-area-inset-top) + 6px)}#dch{display:flex}#isheet .ttl{padding-left:0}}
+#hhead .ht b{font-size:17px;white-space:nowrap}#hhead{gap:8px}
 </style></head><body>
 <div id="home">
-  <div id="hhead"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c9 10 17 19 17 32a17 17 0 0 1-34 0C15 24 24 16 32 4z" fill="#C96A2B"/><path d="M32 30c5 6 9 10 9 16a9 9 0 0 1-18 0c0-6 4-10 9-16z" fill="#E9B44C"/></svg><div class="ht"><b>Kompendium Lite</b><span id="cnt"></span></div><button id="fbh" aria-label="Feedback">✎</button><button id="imp">Sheets</button></div>
-  <div id="wrap"><div id="abc"></div><div id="list"></div></div>
+  <div id="hhead"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c9 10 17 19 17 32a17 17 0 0 1-34 0C15 24 24 16 32 4z" fill="#C96A2B"/><path d="M32 30c5 6 9 10 9 16a9 9 0 0 1-18 0c0-6 4-10 9-16z" fill="#E9B44C"/></svg><div class="ht"><b>Kompendium Lite</b><span id="cnt"></span></div><button id="fbh" aria-label="Feedback">✎</button><button id="imt">Test</button><button id="imp">Sheets</button></div>
+  <div id="flt"></div><div id="wrap"><div id="abc"></div><div id="list"></div></div>
   <div id="dock"><svg viewBox="0 0 24 24" fill="none" stroke="#F6EBD6" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="text" placeholder="Lied suchen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="qx" aria-label="Leeren">✕</button></div>
 </div>
-<div id="reader"><div id="lt"><span class="ti"></span><span class="cp"></span></div><div id="zl"></div><button id="md" aria-label="Zeilen zusammenziehen">¶</button><button id="fbb" aria-label="Feedback">✎</button><button id="back" aria-label="Zurück">✕</button></div>
-<input id="fi" type="file">
+<div id="reader"><div id="lt"><span class="ti"></span><span class="cp"></span></div><div id="zl"></div><button id="md" aria-label="Zeilen zusammenziehen">¶</button><button id="stp" aria-label="Teststatus"></button><button id="tw" aria-label="Test oder Original"></button><div id="fdk"><div id="dch"><button>Akkord</button><button>Text</button><button>Fehlt</button><button>Reihenfolge</button><button>Sonst.</button></div><textarea id="dn" rows="2" placeholder="Feedback zu diesem Lied … (wird automatisch gespeichert)"></textarea><div class="dr"><span id="dc"></span><button class="alt" id="dl">Alle</button><button id="dk">Kopieren</button><button id="ds">Teilen</button></div></div><button id="back" aria-label="Zurück">✕</button></div>
+<input id="fi" type="file"><input id="ft" type="file" style="display:none">
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.4.0";
+const VER="0.5.0";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9]/g,"");
-let SH={},SONGS=[];
+let SH={},SONGS=[],TSH={},TM={label:"",status:{}};
+const dataOf=s=>s.tst?TSH[s.tk]:SH[s.k];
+const stOf=s=>{const o=LS.get('lkl-st');return o[s.tk]!==undefined?o[s.tk]:(TM.status[s.tk]|0)};
 /* ---- Speicher (IndexedDB, nur lokal auf dem Gerät) ---- */
 const DB=()=>new Promise((res,rej)=>{const r=indexedDB.open("kompendium-lite",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function kvGet(k){const d=await DB();return new Promise((res,rej)=>{const r=d.transaction("kv").objectStore("kv").get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -187,28 +215,38 @@ function buildSongs(){
   SONGS=[];for(const k of Object.keys(SH)){const b=k.split("|")[0];if(!BK[b])continue;const d=SH[k],t=String(d[0]||"");
     let tx="";for(const x of d[1]){if(x&&x[0]==="l")tx+=x[1].map(g=>typeof g==="string"?g:g[1]).join("")+" "}
     SONGS.push({k,b,t,n:norm(t),tx:norm(tx),tl:tx.replace(/\s+/g," ").trim(),sk:norm(t)||"#"})}
+  for(const tk of Object.keys(TSH)){const b=tk.split("|")[0];if(!BK[b])continue;const d=TSH[tk],t=String(d[0]||"");let tx="";for(const x of d[1]){if(x&&x[0]==="l")tx+=x[1].map(g=>typeof g==="string"?g:g[1]).join("")+" "}
+    SONGS.push({k:"t|"+tk,tk,tst:1,b,t,n:norm(t),tx:norm(tx),tl:tx.replace(/\s+/g," ").trim(),sk:norm(t)||"#"})}
   SONGS.sort((a,b)=>a.sk<b.sk?-1:a.sk>b.sk?1:a.b<b.b?-1:1)}
-const cnt=()=>{const e=$('#cnt');if(e)e.textContent=SONGS.length?SONGS.length+' Lieder':'noch keine Lieder'};
+const cnt=()=>{const e=$('#cnt');if(!e)return;const o=SONGS.filter(x=>!x.tst).length,t=SONGS.length-o;e.textContent=o||t?o+' Lieder'+(t?' · '+t+' Test':''):'noch keine Lieder'};
 const L0=s=>{const c=s.sk[0];return /[a-z]/.test(c)?c.toUpperCase():"#"};
-let CUR=[];
+let CUR=[],FILT="";
+const fbHas=s=>{const a=LS.get('lkl-fb')[s.k];return!!(a&&a.txt)};
+const doneOf=s=>!!s.tst&&(fbHas(s)||stOf(s)>=1);
+const STN=["rot","gelb","grün"];
+function fltBar(){const T=SONGS.filter(x=>x.tst),b=$("#flt");if(!T.length){b.style.display="none";FILT="";return}b.style.display="flex";const c=[0,1,2].map(i=>T.filter(x=>stOf(x)===i).length),od=T.filter(x=>!doneOf(x)).length,ed=T.length-od;
+  const B=(f,cl,t)=>'<button data-f="'+f+'" class="'+cl+(FILT===(f===""?"":f==="o"||f==="e"?f:+f)?" on":"")+'">'+t+'</button>';
+  b.innerHTML=B("","","Alle")+B("o","","Offen "+od)+B("e","","Erledigt "+ed)+[0,1,2].map(i=>B(i,"c"+i,c[i]+" "+STN[i])).join("");
+  b.querySelectorAll("button").forEach(x=>x.onclick=()=>{const f=x.dataset.f;FILT=f===""?"":(f==="o"||f==="e")?f:+f;render()})}
 function render(){
   const q=$("#q").value.trim(),nq=norm(q),box=$("#list");$("#dock").classList.toggle("has",!!q);
   if(!SONGS.length){$("#abc").innerHTML="";box.innerHTML='<div id="empty"><p><b>Noch keine Lieder.</b><br>Tippe auf „Sheets laden“ und wähle die Datei <i>Lagerfeuer Sheets.lksheets</i>. Sie bleibt nur auf diesem iPhone.</p><button id="ld">Sheets laden</button></div>';$("#ld").onclick=()=>$("#fi").click();return}
-  let rows=[],hits=null;
-  if(nq){const a=SONGS.filter(s=>s.n.includes(nq)),ks=new Set(a.map(s=>s.k));
-    const b=nq.length>=3?SONGS.filter(s=>!ks.has(s.k)&&s.tx.includes(nq)):[];
+  fltBar();let rows=[],hits=null;const SRC=FILT===""?SONGS:SONGS.filter(x=>x.tst&&(FILT==="o"?!doneOf(x):FILT==="e"?doneOf(x):stOf(x)===FILT));
+  if(nq){const a=SRC.filter(s=>s.n.includes(nq)),ks=new Set(a.map(s=>s.k));
+    const b=nq.length>=3?SRC.filter(s=>!ks.has(s.k)&&s.tx.includes(nq)):[];
     a.sort((x,y)=>(y.n.startsWith(nq)-x.n.startsWith(nq)));rows=a.concat(b);hits=b}
-  else rows=SONGS;
+  else rows=SRC;
   CUR=rows;cnt();let h="",last="";
   rows.forEach((s,i)=>{if(!nq){const l=L0(s);if(l!==last){last=l;h+='<div class="lh" id="L'+(l==="#"?"0":l)+'"><span>'+l+'</span></div>'}}
     let t=esc(s.t);
     let sub="";if(hits&&hits.includes(s)){const ix=s.tl.toLowerCase().indexOf(q.toLowerCase());sub="<small>"+(ix>=0?esc(s.tl.slice(Math.max(0,ix-20),ix+50)):"im Text")+"</small>"}
-    h+='<div class="row b-'+s.b+'" data-i="'+i+'"><div class="t">'+t+sub+'</div><span class="bk '+s.b+'">'+(s.b==="cs"?"Sammlung":"2018")+'</span></div>'});
+    h+='<div class="row b-'+s.b+'" data-i="'+i+'"><div class="t">'+t+sub+'</div><span class="bk '+s.b+'">'+(s.b==="cs"?"Sammlung":"2018")+'</span>'+(s.tst?'<span class="stp s'+stOf(s)+'" data-t="'+i+'">Test'+(fbHas(s)?' ✎':'')+'</span>':"")+'</div>'});
   if(!rows.length)h='<div style="padding:24px;text-align:center;color:var(--green)">Nichts gefunden.</div>';
   if(SONGS.length&&!nq)h+='<div style="text-align:center;font-size:11px;color:var(--green);opacity:.6;padding:14px 0">Version '+VER+'</div>';
-  box.innerHTML=h;
+  box.innerHTML=h;box.querySelectorAll(".stp").forEach(x=>x.onclick=e=>{e.stopPropagation();stNext(CUR[+x.dataset.t])});
   $("#abc").style.display=nq?"none":"flex";
   if(!nq){const have=new Set(rows.map(L0));$("#abc").innerHTML=[..."#ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c=>'<span data-l="'+c+'" style="opacity:'+(have.has(c)?1:.25)+'">'+c+'</span>').join("")}}
+function stNext(s){if(!s||!s.tst)return;const c=stOf(s);if(c===2){toast("Grün wird nur am iPad gesetzt");return}const o=LS.get('lkl-st');o[s.tk]=c?0:1;LS.set('lkl-st',o);toast("Status: "+STN[o[s.tk]]);render();stSync()}
 function jump(c){const e=$("#L"+(c==="#"?"0":c));if(e)$("#list").scrollTop=e.offsetTop-$("#list").offsetTop-2}
 /* ---- Sheet-Engine (aus dem großen Kompendium) ---- */
 const ipdEsc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -356,7 +394,7 @@ function mergeItems(a){const o=[];let run=null;
     }else{if(run){o.push(run);run=null}o.push(x)}}
   if(run)o.push(run);return o}
 function sheetHtml(s,m){
-  const d=[0,m?mergeItems(SH[s.k][1]):SH[s.k][1]],it=ipdPrep(ipdDecode(d[1]));let k=0;if(it[0]&&it[0].plain)k=1;
+  const d=[0,m?mergeItems(dataOf(s)[1]):dataOf(s)[1]],it=ipdPrep(ipdDecode(d[1]));let k=0;if(it[0]&&it[0].plain)k=1;
   let h="",blk="",keep=0,kp="",curT="",lastS="",pend="";CAPO="";
   const add=x=>{if(pend){x=x.replace(/<\/(p|div)>$/,pend+"</$1>");pend=""}if(keep>0){kp+=x;keep--;if(keep===0){blk+='<div class="kp">'+kp+'</div>';kp=""}}else blk+=x};
   const flush=()=>{if(kp){blk+='<div class="kp">'+kp+'</div>';kp="";keep=0}if(blk){h+='<div class="blk">'+blk+'</div>';blk=""}};
@@ -379,13 +417,13 @@ const abbr=t=>{t=String(t).trim();const w=/^wdh\.?\s*/i.test(t)?"W":"";t=t.repla
   if(/^solo/i.test(t))return"S";if(/^inter|^instr|^zwisch/i.test(t))return"Z";return t.length>4?t.slice(0,3):t};
 function fixH(){try{const E=document.documentElement;E.style.setProperty('--IW',innerWidth+'px');E.style.setProperty('--IH',innerHeight+'px');E.classList.toggle('web',!navigator.standalone);if(!navigator.standalone)return;const P=innerHeight>innerWidth,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height),H=P?a:b;if(H>innerHeight)document.documentElement.style.setProperty("--H",H+"px");else document.documentElement.style.removeProperty("--H")}catch(_){}}
 fixH();
-let POS=-1;const land=()=>true;
+let POS=-1;const land=()=>matchMedia('(orientation:landscape)').matches;
 function fit(){const R=$("#reader");R.classList.add("nr");try{fit1()}finally{R.classList.remove("nr")}}
-function fit1(){const zl=$("#zl"),sh=zl.firstChild;if(!sh||!$("#reader").classList.contains("on"))return;sh.classList.toggle("nott",land());sh.style.overflowY="hidden";ipdFit0(zl,window.__kwm===undefined?0:window.__kwm);ipdW1(sh);
+function fit1(){const zl=$("#zl"),sh=zl.firstChild;if(!sh||!$("#reader").classList.contains("on"))return;sh.classList.toggle("nott",land());sh.style.overflowY="hidden";if(!land()){const M=ipdModel(sh),box=ipdBox(sh),b2={W:box.W,H:1e5,gap:box.gap};ipdApply(sh,M,b2,15,1,false,true);sh.style.overflowY="auto";sh.style.overflowX="hidden";sh.querySelectorAll(".col").forEach(c=>{c.style.height="auto"});sh.dataset.sc="1";ipdW1(sh);return}delete sh.dataset.sc;ipdFit0(zl,window.__kwm===undefined?0:window.__kwm);ipdW1(sh);
   const f=parseFloat(sh.style.getPropertyValue("--fs"))||0;
   if(f<8.5){const M=ipdModel(sh),box=ipdBox(sh),b2={W:box.W,H:1e5,gap:box.gap};ipdApply(sh,M,b2,13,1,false,true);sh.style.overflowY="auto";sh.style.overflowX="hidden";sh.querySelectorAll(".col").forEach(c=>{c.style.height="auto"});sh.dataset.sc="1";ipdW1(sh)}}
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(_){return{}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
-let CURM=0;
+let CURM=0,LAST=matchMedia('(orientation:landscape)').matches;
 function build(s,m){const zl=$("#zl");zl.innerHTML="";const sh=document.createElement("div");sh.id="isheet";sh.className="icol fl"+(land()?" nott":"");sh.innerHTML=sheetHtml(s,m);
   sh.querySelectorAll(".sec.cbk").forEach(x=>{const q=x.closest(".blk");if(q)q.classList.add("cb")});ipdW1(sh,true);zl.appendChild(sh);return sh}
 const fsOf=()=>{const sh=$("#isheet");return!sh||sh.dataset.sc?0:(parseFloat(sh.style.getPropertyValue("--fs"))||0)};
@@ -398,14 +436,15 @@ async function openSong(i){
   if(POS!==i)return;
   const ov=LS.get("lkl-md"),au=LS.get("lkl-auto"),ak=s.k+"|"+VER;let m=ov[s.k];
   if(m===undefined)m=au[ak];
+  if(m===undefined&&!land())m=0;
   if(m===undefined){zl.style.visibility="hidden";
     build(s,0);fit();const f0=fsOf();build(s,1);fit();const f1=fsOf();
     m=(f1>0&&(!f0||f1>=f0*0.98))?1:0;au[ak]=m;LS.set("lkl-auto",au);zl.style.visibility=""}
   if(POS!==i)return;
-  build(s,m);CURM=m;mdBtn();$("#lt .cp").textContent=CAPO;fit();setTimeout(chk,300);setTimeout(chk,900)}
+  build(s,m);CURM=m;mdBtn();$("#lt .cp").textContent=CAPO;fit();fbDock(true);kbSync();stSync();setTimeout(chk,300);setTimeout(chk,900)}
 function chk(){const sh=$("#isheet");if(!sh||sh.dataset.sc||!$("#reader").classList.contains("on"))return;if(ipdOver(sh))fit()}
 function toggleMode(){const s=CUR[POS];if(!s)return;const m=CURM?0:1,ov=LS.get('lkl-md');ov[s.k]=m;LS.set('lkl-md',ov);build(s,m);CURM=m;mdBtn();$('#lt .cp').textContent=CAPO;fit();toast(m?'Zeilen zusammengezogen':'Verszeilen',1200);setTimeout(chk,300)}
-function closeSong(){$("#reader").classList.remove("on");$("#zl").innerHTML="";POS=-1}
+function closeSong(){$("#reader").classList.remove("on");$("#zl").innerHTML="";POS=-1;if(SONGS.some(x=>x.tst)){const y=$("#list").scrollTop;render();$("#list").scrollTop=y;if(FILT==="o"&&!SONGS.some(x=>x.tst&&!doneOf(x)))toast("Alle Testlieder bearbeitet – jetzt Feedback senden",3500)}}
 function step(d){const j=POS+d;if(j<0||j>=CUR.length){toast(d>0?"Ende der Liste":"Anfang der Liste",1200);return}openSong(j)}
 /* ---- Bedienung ---- */
 $("#list").addEventListener("click",e=>{const r=e.target.closest(".row");if(r){$("#q").blur();openSong(+r.dataset.i)}});
@@ -413,34 +452,57 @@ $("#q").addEventListener("input",render);
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")$("#q").blur()});
 $("#qx").onclick=()=>{$("#q").value="";render();$("#q").focus()};
 $("#back").onclick=closeSong;$("#md").onclick=toggleMode;
+
+function twinOf(s){return SONGS.find(x=>s.tst?(!x.tst&&x.k===s.tk):(x.tst&&x.tk===s.k))}
+function stSync(){const sg=POS>=0?CUR[POS]:null,a=$("#stp"),t=$("#tw");if(!sg){return}
+  if(sg.tst){a.style.display="block";a.className="s"+stOf(sg);a.textContent="Test · "+STN[stOf(sg)]}else a.style.display="none";
+  const w=sg.tst||twinOf(sg)?1:0;if(w){t.style.display="block";t.className=(sg.tst?"tt s"+stOf(sg):"to");t.textContent=sg.tst?"⇄ Orig.":"⇄ Test"}else t.style.display="none"}
+$("#stp").onclick=()=>{const sg=CUR[POS];if(sg)stNext(sg)};
+$("#tw").onclick=()=>{const sg=CUR[POS];if(!sg)return;const w=twinOf(sg);if(!w){toast("Zu diesem Lied gibt es keine "+(sg.tst?"Original":"Test")+"fassung");return}CUR[POS]=w;openSong(POS);toast(w.tst?"Testfassung":"Originalfassung",1200)};
 /* ---- Feedback ---- */
 const FBK="lkl-fb";
-function fbCtx(){const sg=POS>=0?CUR[POS]:null;if(!sg||!$("#reader").classList.contains("on"))return null;const sh=$("#isheet");return{k:sg.k,t:sg.t,b:sg.b,ctx:(CURM?"Kompakt":"Verszeilen")+(sh?", "+(parseFloat(sh.style.getPropertyValue("--fs"))||"?")+" pt, "+(sh.dataset.n||"?")+" Sp.":"")}}
-function fbCount(){const a=LS.get(FBK);const n=Object.values(a).filter(x=>x.txt&&!x.sent).length;const b=$("#fbh");if(n)b.dataset.n=n;else delete b.dataset.n;return n}
+function fbCtx(){const sg=POS>=0?CUR[POS]:null;if(!sg||!$("#reader").classList.contains("on"))return null;const sh=$("#isheet");return{k:sg.k,t:sg.t,b:sg.b,tst:sg.tst?1:0,ctx:(sg.tst?"TEST "+TM.label+", Status "+STN[stOf(sg)]+", ":"Original, ")+(CURM?"Kompakt":"Verszeilen")+(sh&&land()&&!sh.dataset.sc?", "+(parseFloat(sh.style.getPropertyValue("--fs"))||"?")+" pt, "+(sh.dataset.n||"?")+" Sp.":"")}}
+function fbCount(){const a=LS.get(FBK);const n=Object.values(a).filter(x=>x.txt&&!x.sent).length;const b=$("#fbh");if(n)b.dataset.n=n;else delete b.dataset.n;const t=n?n+" noch nicht gesendet":"alles gesendet";const c=$("#dc");if(c)c.textContent=t;const d=$("#fbc");if(d)d.textContent=t;return n}
 function fbReport(all){const a=LS.get(FBK);const L=[];for(const k in a){const x=a[k];if(!x.txt||(!all&&x.sent))continue;L.push((k==="_allg"?"• Allgemein":"• "+x.t+" ("+(x.b==="cs"?"Sammlung":x.b==="pf18"?"2018":x.b)+") ["+x.ctx+"]")+": "+x.txt)}
+  const T=SONGS.filter(x=>x.tst);if(T.length)L.push("• STATUS ("+TM.label+"): "+T.map(x=>x.t+"="+STN[stOf(x)]).join(", "));
   return L.length?"FEEDBACK Lite "+VER+" · "+innerWidth+"×"+innerHeight+"\n"+L.join("\n"):""}
 function fbMark(){const a=LS.get(FBK);for(const k in a)if(a[k].txt)a[k].sent=1;LS.set(FBK,a);fbCount();fbList()}
+function fbSave(c,txt){const key=c?c.k:"_allg",a=LS.get(FBK),v=txt.trim();if(v)a[key]={t:c?c.t:"Allgemein",b:c?c.b:"",ctx:c?c.ctx:"",txt:v,ts:Date.now(),sent:0};else delete a[key];LS.set(FBK,a);fbCount();fbList()}
+async function fbCopy(){const t=fbReport(false);if(!t){toast("Nichts Neues zu senden");return}let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){try{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(_){}}
+  if(ok){fbMark();toast("Kopiert – jetzt im Chat einfügen")}else toast("Kopieren ging nicht – bitte Teilen nutzen")}
+async function fbShare(){const t=fbReport(false);if(!t){toast("Nichts Neues zu senden");return}try{if(navigator.share){await navigator.share({title:"Lite Feedback",text:t});fbMark()}else fbCopy()}catch(_){}}
 function fbList(){const box=$("#fbls");if(!box)return;const a=LS.get(FBK);let h="";for(const k in a){const x=a[k];if(!x.txt)continue;h+='<div class="fbi'+(x.sent?" sent":"")+'" data-k="'+k.replace(/"/g,"&quot;")+'"><div><b>'+(k==="_allg"?"Allgemein":x.t.replace(/</g,"&lt;"))+(x.sent?" ✓ gesendet":"")+'</b>'+x.txt.replace(/</g,"&lt;")+'</div><button aria-label="Löschen">✕</button></div>'}
-  box.innerHTML=h||'<div class="fbi">Noch nichts geschrieben.</div>';box.querySelectorAll(".fbi button").forEach(b=>b.onclick=()=>{const a=LS.get(FBK);delete a[b.parentNode.dataset.k];LS.set(FBK,a);fbCount();fbList();const n=$("#fbn");if(n&&cx){n.value=(a[cx.k]||{}).txt||""}});
-  const c=$("#fbc");if(c){const n=Object.values(a).filter(x=>x.txt&&!x.sent).length;c.textContent=n?n+" noch nicht gesendet":"alles gesendet"}}
+  box.innerHTML=h||'<div class="fbi">Noch nichts geschrieben.</div>';box.querySelectorAll(".fbi button").forEach(b=>b.onclick=()=>{const a=LS.get(FBK);delete a[b.parentNode.dataset.k];LS.set(FBK,a);fbCount();fbList();const n=$("#fbn");if(n&&cx)n.value=(a[cx.k]||{}).txt||"";fbDock(true)})}
 let cx=null;
-function fbOpen(){fbClose();cx=fbCtx();const key=cx?cx.k:"_allg",rd=!!cx;
+function fbOpen(){fbClose();cx=fbCtx();const key=cx?cx.k:"_allg",rd=!!cx&&land();
   const p=document.createElement("div");p.id="fbp";if(rd)p.className="in";
   p.innerHTML='<div class="fbc"><div class="fbh"><b>Feedback</b><span>'+(cx?cx.t.replace(/</g,"&lt;"):"Allgemein (ganze App)")+'</span><button id="fbx" aria-label="Schließen">✕</button></div><textarea id="fbn" rows="3" placeholder="'+(cx?"Was fällt dir bei diesem Lied auf? (Schrift, Umbruch, Position …)":"Was soll an der App besser werden?")+'"></textarea><div class="fbr"><span id="fbc"></span><button class="alt" id="fbl">Alle</button><button id="fbk">Kopieren</button><button id="fbs">Teilen</button></div><div id="fbls"></div></div>';
   (rd?$("#reader"):document.body).appendChild(p);
   const n=$("#fbn");n.value=(LS.get(FBK)[key]||{}).txt||"";
-  n.oninput=()=>{const a=LS.get(FBK);const v=n.value.trim();if(v)a[key]={t:cx?cx.t:"Allgemein",b:cx?cx.b:"",ctx:cx?cx.ctx:"",txt:v,ts:Date.now(),sent:0};else delete a[key];LS.set(FBK,a);fbCount();fbList()};
+  n.oninput=()=>{fbSave(cx,n.value);fbDock(true)};
   $("#fbx").onclick=fbClose;p.onclick=e=>{if(e.target===p)fbClose()};
   $("#fbl").onclick=()=>{const b=$("#fbls");b.style.display=b.style.display==="block"?"none":"block";fbList()};
-  const text=()=>fbReport(false);
-  $("#fbk").onclick=async()=>{const t=text();if(!t){toast("Nichts Neues zu senden");return}let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){try{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(_){}}
-    if(ok){fbMark();toast("Kopiert – jetzt im Chat einfügen")}else toast("Kopieren ging nicht – bitte Teilen nutzen")};
-  $("#fbs").onclick=async()=>{const t=text();if(!t){toast("Nichts Neues zu senden");return}try{if(navigator.share){await navigator.share({title:"Lite Feedback",text:t});fbMark()}else{$("#fbk").click()}}catch(_){}};
-  fbList();if(!(LS.get(FBK)[key]||{}).txt)setTimeout(()=>n.focus(),80)}
-function fbClose(){const p=$("#fbp");if(p)p.remove();cx=null}
-$("#fbb").onclick=fbOpen;$("#fbh").onclick=fbOpen;fbCount();
+  $("#fbk").onclick=fbCopy;$("#fbs").onclick=fbShare;
+  fbCount();fbList();if(!(LS.get(FBK)[key]||{}).txt)setTimeout(()=>n.focus(),80)}
+function fbClose(){const p=$("#fbp");if(p)p.remove();cx=null;fbDock(true)}
+function fbDock(force){const n=$("#dn");if(!n)return;const sg=POS>=0?CUR[POS]:null,k=sg?sg.k:"";if(!force&&document.activeElement===n&&n.dataset.k===k)return;n.dataset.k=k;n.value=sg?(LS.get(FBK)[k]||{}).txt||"":"";fbCount()}
+function kbSync(){try{const v=window.visualViewport;if(!v)return;const kb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));document.documentElement.style.setProperty("--kb",kb+"px");const d=$("#fdk");if(d&&d.offsetHeight)document.documentElement.style.setProperty("--dh",d.offsetHeight+"px")}catch(_){}}
+if(window.visualViewport)visualViewport.addEventListener("resize",kbSync);
+$("#dn").oninput=()=>{const c=fbCtx();if(c)fbSave(c,$("#dn").value)};$("#dn").onfocus=()=>setTimeout(kbSync,300);$("#dn").onblur=()=>setTimeout(kbSync,300);
+$("#dk").onclick=fbCopy;$("#ds").onclick=fbShare;$("#dl").onclick=fbOpen;
+function lineQuote(el){const blk=el.closest(".blk");let lab="";if(blk){const l=blk.querySelector(".lab,.sec");lab=l?l.textContent.replace(/\u21b3|\u00d7.*$/g,"").trim():""}
+  if(!lab&&blk){let q=blk.previousElementSibling;while(q&&!lab){const l=q.querySelector&&(q.classList.contains("sec")?q:q.querySelector(".lab,.sec"));if(l)lab=l.textContent.replace(/\u21b3|\u00d7.*$/g,"").trim();q=q.previousElementSibling}}
+  const c=el.cloneNode(true);c.querySelectorAll(".lab").forEach(x=>x.remove());c.querySelectorAll("i").forEach(i=>{i.textContent="["+i.textContent.trim()+"]"});
+  let t=c.textContent.replace(/\s+/g," ").trim();if(t.length>90)t=t.slice(0,90)+"…";return"\u25b8 "+(lab?lab+" ":"")+"\u00ab"+t+"\u00bb"}
+$("#zl").addEventListener("click",e=>{if(land())return;const el=e.target.closest(".ln,.cr");if(!el||!$("#isheet").contains(el))return;const n=$("#dn"),c=fbCtx();if(!c)return;
+  if(el.dataset.q){const L=n.value.split("\n").filter(x=>x!==el.dataset.q);n.value=L.join("\n");delete el.dataset.q;el.classList.remove("mk")}
+  else{const q=lineQuote(el);el.dataset.q=q;el.classList.add("mk");n.value=(n.value&&!n.value.endsWith("\n")?n.value+"\n":n.value)+q+"\n"}
+  fbSave(c,n.value)});
+document.querySelectorAll("#dch button").forEach(b=>b.onclick=()=>{const n=$("#dn"),c=fbCtx();if(!c)return;n.value=(n.value&&!n.value.endsWith("\n")?n.value+"\n":n.value)+b.textContent+": ";n.focus();fbSave(c,n.value)});
 
-$("#imp").onclick=()=>$("#fi").click();
+$("#fbh").onclick=fbOpen;fbCount();
+
+$("#imp").onclick=()=>$("#fi").click();$("#imt").onclick=()=>$("#ft").click();
 const abc=$("#abc");let abcOn=false;
 const abcAt=(x,y)=>{const e=document.elementFromPoint(x,y);if(e&&e.dataset&&e.dataset.l)jump(e.dataset.l)};
 abc.addEventListener("pointerdown",e=>{abcOn=true;abc.setPointerCapture(e.pointerId);abcAt(e.clientX,e.clientY)});
@@ -449,13 +511,21 @@ abc.addEventListener("pointerup",()=>abcOn=false);abc.addEventListener("pointerc
 let sx=0,sy=0,st=0;
 $("#reader").addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
 $("#reader").addEventListener("touchend",e=>{const t=e.changedTouches[0],P=innerHeight>innerWidth,dx=P?t.clientY-sy:t.clientX-sx,dy=P?sx-t.clientX:t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2&&Date.now()-st<700)step(dx<0?1:-1)},{passive:true});
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fixH();const sh=$("#isheet");if(sh){sh.dataset.n="";fit()}},150)});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fixH();kbSync();{const L=land();if(L!==LAST){LAST=L;if(POS>=0&&$("#reader").classList.contains("on")){openSong(POS);return}}}const sh=$("#isheet");if(sh){sh.dataset.n="";fit()}},150)});
 addEventListener("orientationchange",()=>setTimeout(()=>{const sh=$("#isheet");if(sh){fit()}},350));
 $("#fi").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   try{const j=JSON.parse(await f.text()),s=j.sheets||j;if(!s||typeof s!=="object")throw 0;
     const o={};let n=0;for(const k of Object.keys(s)){const b=k.split("|")[0];if(BK[b]&&Array.isArray(s[k])&&Array.isArray(s[k][1])){o[k]=s[k];n++}}
     if(!n)throw 0;SH=o;await kvSet("sheets",o);buildSongs();render();toast(n+" Lieder geladen")}catch(_){toast("Die Datei passt nicht (erwartet: Lagerfeuer Sheets.lksheets)",4000)}});
-(async()=>{try{SH=(await kvGet("sheets"))||{}}catch(_){SH={}}buildSongs();render();
+$("#ft").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const j=JSON.parse(await f.text()),s2=j.sheets;if(!s2||typeof s2!=="object")throw 0;
+    const fb0=LS.get('lkl-fb');if(Object.keys(fb0).some(k=>k.startsWith('t|')&&fb0[k].txt&&!fb0[k].sent)&&!confirm('Es gibt noch nicht gesendetes Feedback zu Testliedern. Neue Testrunde trotzdem laden? (Das alte Feedback geht verloren.)'))return;
+    const o={};let n=0;for(const k of Object.keys(s2)){const b=k.split("|")[0];if(BK[b]&&Array.isArray(s2[k])&&Array.isArray(s2[k][1])){o[k]=s2[k];n++}}
+    if(!n)throw 0;TSH=o;TM={label:String(j.label||"Test"),status:j.status||{}};await kvSet("tests",{sheets:o,label:TM.label,status:TM.status});
+    const st=LS.get('lkl-st');for(const k of Object.keys(o))delete st[k];LS.set('lkl-st',st);
+    const fb=LS.get('lkl-fb');for(const k of Object.keys(fb))if(k.startsWith('t|'))delete fb[k];LS.set('lkl-fb',fb);fbCount();
+    buildSongs();FILT="o";render();toast(n+" Testlieder geladen ("+TM.label+")")}catch(_){toast("Die Datei passt nicht (erwartet: Lagerfeuer Testsheets.json)",4000)}});
+(async()=>{try{SH=(await kvGet("sheets"))||{}}catch(_){SH={}}try{const t=await kvGet("tests");if(t){TSH=t.sheets||{};TM={label:t.label||"Test",status:t.status||{}}}}catch(_){}buildSongs();render();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
   if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{})})();
 async function chkVer(){try{const r=await fetch("index.html?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(/const VER="([^"]+)"/);if(m&&m[1]!==VER)$("#upd").style.display="block"}catch(_){}}
