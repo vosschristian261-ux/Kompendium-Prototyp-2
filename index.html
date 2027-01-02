@@ -205,10 +205,10 @@ html.kb #reader .nvb{display:none}
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.5.8";
+const VER="0.5.9";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
+const BK={pf18:"Pfadfinder 2018",pf10:"Pfadfinder 2010",cs:"Sammlung"};const BKS={pf18:"2018",pf10:"2010",cs:"Sammlung"};
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9]/g,"");
 let SH={},SONGS=[],TSH={},TM={label:"",status:{}};
 const dataOf=s=>s.tst?TSH[s.tk]:SH[s.k];
@@ -249,7 +249,7 @@ function render(){
   rows.forEach((s,i)=>{if(!nq){const l=L0(s);if(l!==last){last=l;h+='<div class="lh" id="L'+(l==="#"?"0":l)+'"><span>'+l+'</span></div>'}}
     let t=esc(s.t);
     let sub="";if(hits&&hits.includes(s)){const ix=s.tl.toLowerCase().indexOf(q.toLowerCase());sub="<small>"+(ix>=0?esc(s.tl.slice(Math.max(0,ix-20),ix+50)):"im Text")+"</small>"}
-    h+='<div class="row b-'+s.b+'" data-i="'+i+'"><div class="t">'+t+sub+'</div><span class="bk '+s.b+'">'+(s.b==="cs"?"Sammlung":"2018")+'</span>'+(s.tst?'<span class="stp s'+stOf(s)+'" data-t="'+i+'">Test'+(fbHas(s)?' ✎':'')+'</span>':"")+'</div>'});
+    h+='<div class="row b-'+s.b+'" data-i="'+i+'"><div class="t">'+t+sub+'</div><span class="bk '+s.b+'">'+BKS[s.b]+'</span>'+(s.tst?'<span class="stp s'+stOf(s)+'" data-t="'+i+'">Test'+(fbHas(s)?' ✎':'')+'</span>':"")+'</div>'});
   if(!rows.length)h='<div style="padding:24px;text-align:center;color:var(--green)">Nichts gefunden.</div>';
   if(SONGS.length&&!nq)h+='<div id="ver" style="text-align:center;font-size:11px;color:var(--green);padding:14px 0"><span style="opacity:.6">Version '+VER+'</span><div id="wbr" style="margin-top:8px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px"><span>Rand unten</span><button class="wbb" data-d="-8">−</button><b id="wbv">'+wbGet()+'</b><button class="wbb" data-d="8">+</button></div></div>';
   box.innerHTML=h;box.querySelectorAll(".wbb").forEach(b=>b.onclick=()=>{const v=Math.max(0,Math.min(160,wbGet()+ +b.dataset.d));localStorage.setItem('lkl-wb',v);$('#wbv').textContent=v;fixH()});box.querySelectorAll(".stp").forEach(x=>x.onclick=e=>{e.stopPropagation();stNext(CUR[+x.dataset.t])});
@@ -466,7 +466,7 @@ $("#back").onclick=closeSong;$("#nx").onclick=()=>step(1);$("#pv").onclick=()=>s
 function twinOf(s){return SONGS.find(x=>s.tst?(!x.tst&&x.k===s.tk):(x.tst&&x.tk===s.k))}
 function stSync(){const sg=POS>=0?CUR[POS]:null,a=$("#stp"),t=$("#tw");if(!sg){return}
   $("#ok").style.display=sg.tst&&stOf(sg)===0?"block":"none";if(sg.tst){a.style.display="block";a.className="s"+stOf(sg);a.textContent="Test · "+STN[stOf(sg)]}else a.style.display="none";
-  const w=sg.tst||twinOf(sg)?1:0;if(w){t.style.display="block";t.className=(sg.tst?"tt s"+stOf(sg):"to");t.textContent=sg.tst?"⇄ Orig.":"⇄ Test"}else t.style.display="none"}
+  const w=twinOf(sg)?1:0;if(w){t.style.display="block";t.className=(sg.tst?"tt s"+stOf(sg):"to");t.textContent=sg.tst?"⇄ Orig.":"⇄ Test"}else t.style.display="none"}
 $("#ok").onclick=()=>{const sg=CUR[POS];if(sg)stNext(sg)};
 $("#stp").onclick=()=>{const sg=CUR[POS];if(sg)stNext(sg)};
 $("#tw").onclick=()=>{const sg=CUR[POS];if(!sg)return;const w=twinOf(sg);if(!w){toast("Zu diesem Lied gibt es keine "+(sg.tst?"Original":"Test")+"fassung");return}CUR[POS]=w;openSong(POS);toast(w.tst?"Testfassung":"Originalfassung",1200)};
@@ -474,7 +474,7 @@ $("#tw").onclick=()=>{const sg=CUR[POS];if(!sg)return;const w=twinOf(sg);if(!w){
 const FBK="lkl-fb";
 function fbCtx(){const sg=POS>=0?CUR[POS]:null;if(!sg||!$("#reader").classList.contains("on"))return null;const sh=$("#isheet");return{k:sg.k,t:sg.t,b:sg.b,tst:sg.tst?1:0,ctx:(sg.tst?"TEST "+TM.label+", Status "+STN[stOf(sg)]+", ":"Original, ")+(CURM?"Kompakt":"Verszeilen")+(sh&&land()&&!sh.dataset.sc?", "+(parseFloat(sh.style.getPropertyValue("--fs"))||"?")+" pt, "+(sh.dataset.n||"?")+" Sp.":"")}}
 function fbCount(){const a=LS.get(FBK);const n=Object.values(a).filter(x=>x.txt&&!x.sent).length;const b=$("#fbh");if(n)b.dataset.n=n;else delete b.dataset.n;const t=n?n+" noch nicht gesendet":"alles gesendet";const c=$("#dc");if(c)c.textContent=t;const d=$("#fbc");if(d)d.textContent=t;return n}
-function fbReport(all){const a=LS.get(FBK);const L=[];for(const k in a){const x=a[k];if(!x.txt||(!all&&x.sent))continue;L.push((k==="_allg"?"• Allgemein":"• "+x.t+" ("+(x.b==="cs"?"Sammlung":x.b==="pf18"?"2018":x.b)+") ["+x.ctx+"]")+": "+x.txt)}
+function fbReport(all){const a=LS.get(FBK);const L=[];for(const k in a){const x=a[k];if(!x.txt||(!all&&x.sent))continue;L.push((k==="_allg"?"• Allgemein":"• "+x.t+" ("+(BKS[x.b]||x.b)+") ["+x.ctx+"]")+": "+x.txt)}
   const T=SONGS.filter(x=>x.tst);if(T.length)L.push("• STATUS ("+TM.label+"): "+T.map(x=>x.t+"="+STN[stOf(x)]).join(", "));
   return L.length?"FEEDBACK Lite "+VER+" · "+innerWidth+"×"+innerHeight+"\n"+L.join("\n"):""}
 function fbMark(){const a=LS.get(FBK);for(const k in a)if(a[k].txt)a[k].sent=1;LS.set(FBK,a);fbCount();fbList()}
