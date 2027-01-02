@@ -53,13 +53,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 @media (orientation:landscape){
 #zl{left:var(--lb);right:0;top:0;bottom:0}
 #isheet{padding:6px 8px 4px 12px!important}
-#back{right:auto;left:calc(var(--lb)/2 - 15px);top:8px}
-#md{right:auto;left:calc(var(--lb)/2 - 15px);top:44px}
-#lt{display:flex;position:absolute;left:0;width:var(--lb);top:46px;bottom:10px;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
+#back{right:auto;left:calc(var(--lb)/2 - 15px);top:26px}
+#md{right:auto;left:calc(var(--lb)/2 - 15px);top:62px}
+#lt{display:flex;position:absolute;left:0;width:var(--lb);top:46px;bottom:42px;align-items:flex-end;justify-content:center;z-index:2;pointer-events:none}
 #lt span{writing-mode:vertical-rl;transform:rotate(180deg);overflow:hidden;color:#2a1d12}
-#lt span.ti{max-height:100px;max-width:30px;font-size:16px;line-height:1.05;text-overflow:ellipsis}
+#lt span.ti{max-height:84px;max-width:30px;font-size:16px;line-height:1.05;text-overflow:ellipsis}
 #lt span.ti.m{font-size:13px}#lt span.ti.l{font-size:11px}#lt span.ti.x{font-size:9.5px}
-#lt span.cp{position:absolute;left:50%;top:36px;margin-left:-8px;max-height:52px;font-size:12px;line-height:1.1;color:#8a5a2b;white-space:nowrap}
+#lt span.cp{position:absolute;left:50%;top:52px;margin-left:-7px;max-height:40px;font-size:11px;line-height:1.1;color:#8a5a2b;white-space:nowrap}
 }
 #fi{display:none}
 #upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);z-index:30;display:none;border:0;background:#C96A2B;color:#fff;font:inherit;font-size:14px;padding:10px 18px;border-radius:20px;box-shadow:0 4px 14px #0005}
@@ -137,7 +137,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.2.1";
+const VER="0.2.2";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
