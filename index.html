@@ -196,12 +196,12 @@ html.web{--wb:62px}
   <div id="flt"></div><div id="wrap"><div id="abc"></div><div id="list"></div></div>
   <div id="dock"><svg viewBox="0 0 24 24" fill="none" stroke="#F6EBD6" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="text" placeholder="Lied suchen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="qx" aria-label="Leeren">✕</button></div>
 </div>
-<div id="reader"><div id="lt"><span class="ti"></span><span class="cp"></span></div><div id="zl"></div><button id="md" aria-label="Zeilen zusammenziehen">¶</button><button id="ok" aria-label="Haken: auf dem iPhone getestet">✓</button><button id="stp" aria-label="Teststatus"></button><button id="tw" aria-label="Test oder Original"></button><div id="fdk"><div id="dch"><button>Akkord</button><button>Text</button><button>Fehlt</button><button>Reihenfolge</button><button>Sonst.</button></div><textarea id="dn" rows="2" placeholder="Feedback zu diesem Lied … (wird automatisch gespeichert)"></textarea><div class="dr"><span id="dc"></span><button class="alt" id="dl">Alle</button><button id="dk">Kopieren</button><button id="ds">Teilen</button></div></div><button id="back" aria-label="Zurück">✕</button></div>
+<div id="reader"><div id="lt"><span class="ti"></span><span class="cp"></span></div><div id="zl"></div><button id="md" aria-label="Zeilen zusammenziehen">¶</button><button id="ok" aria-label="Haken: auf dem iPhone getestet">✓</button><button id="stp" aria-label="Teststatus"></button><button id="tw" aria-label="Test oder Original"></button><div id="fdk"><div id="dch"><button>Akkord</button><button>Text</button><button>Fehlt</button><button>Reihenfolge</button><button>Sonst.</button></div><textarea id="dn" rows="2" placeholder="Feedback zu diesem Lied … (wird automatisch gespeichert)"></textarea><div class="dr"><span id="dc"></span><button class="alt" id="dx">Leeren</button><button class="alt" id="dl">Alle</button><button id="dk">Kopieren</button><button id="ds">Teilen</button></div></div><button id="back" aria-label="Zurück">✕</button></div>
 <input id="fi" type="file"><input id="ft" type="file" style="display:none">
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.5.2";
+const VER="0.5.3";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -482,20 +482,21 @@ function fbList(){const box=$("#fbls");if(!box)return;const a=LS.get(FBK);let h=
 let cx=null;
 function fbOpen(){fbClose();cx=fbCtx();const key=cx?cx.k:"_allg",rd=!!cx&&land();
   const p=document.createElement("div");p.id="fbp";if(rd)p.className="in";
-  p.innerHTML='<div class="fbc"><div class="fbh"><b>Feedback</b><span>'+(cx?cx.t.replace(/</g,"&lt;"):"Allgemein (ganze App)")+'</span><button id="fbx" aria-label="Schließen">✕</button></div><textarea id="fbn" rows="3" placeholder="'+(cx?"Was fällt dir bei diesem Lied auf? (Schrift, Umbruch, Position …)":"Was soll an der App besser werden?")+'"></textarea><div class="fbr"><span id="fbc"></span><button class="alt" id="fbl">Alle</button><button id="fbk">Kopieren</button><button id="fbs">Teilen</button></div><div id="fbls"></div></div>';
+  p.innerHTML='<div class="fbc"><div class="fbh"><b>Feedback</b><span>'+(cx?cx.t.replace(/</g,"&lt;"):"Allgemein (ganze App)")+'</span><button id="fbx" aria-label="Schließen">✕</button></div><textarea id="fbn" rows="3" placeholder="'+(cx?"Was fällt dir bei diesem Lied auf? (Schrift, Umbruch, Position …)":"Was soll an der App besser werden?")+'"></textarea><div class="fbr"><span id="fbc"></span><button class="alt" id="fbq">Leeren</button><button class="alt" id="fbl">Alle</button><button id="fbk">Kopieren</button><button id="fbs">Teilen</button></div><div id="fbls"></div></div>';
   (rd?$("#reader"):document.body).appendChild(p);
   const n=$("#fbn");n.value=(LS.get(FBK)[key]||{}).txt||"";
   n.oninput=()=>{fbSave(cx,n.value);fbDock(true)};
   $("#fbx").onclick=fbClose;p.onclick=e=>{if(e.target===p)fbClose()};
   $("#fbl").onclick=()=>{const b=$("#fbls");b.style.display=b.style.display==="block"?"none":"block";fbList()};
-  $("#fbk").onclick=fbCopy;$("#fbs").onclick=fbShare;
+  $("#fbk").onclick=fbCopy;$("#fbs").onclick=fbShare;$("#fbq").onclick=()=>{const m=$("#fbn");m.value="";fbSave(cx,"");fbDock(true);toast("Textfeld geleert",1200)};
   fbCount();fbList();if(!(LS.get(FBK)[key]||{}).txt)setTimeout(()=>n.focus(),80)}
 function fbClose(){const p=$("#fbp");if(p)p.remove();cx=null;fbDock(true)}
 function fbDock(force){const n=$("#dn");if(!n)return;const sg=POS>=0?CUR[POS]:null,k=sg?sg.k:"";if(!force&&document.activeElement===n&&n.dataset.k===k)return;n.dataset.k=k;n.value=sg?(LS.get(FBK)[k]||{}).txt||"":"";fbCount()}
 function kbSync(){try{const v=window.visualViewport;if(!v)return;const kb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));document.documentElement.style.setProperty("--kb",kb+"px");if(kb>40)document.documentElement.style.setProperty("--wb","0px");else document.documentElement.style.removeProperty("--wb");const d=$("#fdk");if(d&&d.offsetHeight)document.documentElement.style.setProperty("--dh",d.offsetHeight+"px")}catch(_){}}
 if(window.visualViewport)visualViewport.addEventListener("resize",kbSync);
 $("#dn").oninput=()=>{const c=fbCtx();if(c)fbSave(c,$("#dn").value)};$("#dn").onfocus=()=>setTimeout(kbSync,300);$("#dn").onblur=()=>setTimeout(kbSync,300);
-$("#dk").onclick=fbCopy;$("#ds").onclick=fbShare;$("#dl").onclick=fbOpen;
+function fbClear(){const c=fbCtx()||cx;if(!c)return;const n=$("#dn"),m=$("#fbn");if(n)n.value="";if(m)m.value="";fbSave(c,"");document.querySelectorAll("#isheet .mk").forEach(e=>{e.classList.remove("mk");delete e.dataset.q});toast("Textfeld geleert",1200)}
+$("#dx").onclick=fbClear;$("#dk").onclick=fbCopy;$("#ds").onclick=fbShare;$("#dl").onclick=fbOpen;
 function lineQuote(el){const blk=el.closest(".blk");let lab="";if(blk){const l=blk.querySelector(".lab,.sec");lab=l?l.textContent.replace(/\u21b3|\u00d7.*$/g,"").trim():""}
   if(!lab&&blk){let q=blk.previousElementSibling;while(q&&!lab){const l=q.querySelector&&(q.classList.contains("sec")?q:q.querySelector(".lab,.sec"));if(l)lab=l.textContent.replace(/\u21b3|\u00d7.*$/g,"").trim();q=q.previousElementSibling}}
   const c=el.cloneNode(true);c.querySelectorAll(".lab").forEach(x=>x.remove());c.querySelectorAll("i").forEach(i=>{i.textContent="["+i.textContent.trim()+"]"});
