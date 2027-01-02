@@ -186,18 +186,21 @@ html.web #dock{margin-bottom:calc(env(safe-area-inset-bottom) + 66px)}
 @media (orientation:landscape){#tw{left:calc(var(--lb)/2 - 15px);bottom:6px;width:30px;padding:0;font-size:9px;line-height:1.1}#stp{display:none!important}#imt{height:30px}}
 @media (orientation:portrait){#stp{left:48px;top:calc(env(safe-area-inset-top) + 6px)}#tw{left:172px;top:calc(env(safe-area-inset-top) + 6px)}#dch{display:flex}#isheet .ttl{padding-left:0}}
 #hhead .ht b{font-size:17px;white-space:nowrap}#hhead{gap:8px}
+#ok{display:none;position:absolute;z-index:5;width:34px;height:34px;border-radius:17px;border:0;background:#e3b01f;color:#2b2308;font-size:18px;font-weight:800;padding:0;box-shadow:0 2px 6px #0004}
+@media (orientation:landscape){#ok{display:none!important}}
+@media (orientation:portrait){#ok{right:max(46px,calc(env(safe-area-inset-right) + 46px));top:calc(env(safe-area-inset-top) + 4px)}}
 </style></head><body>
 <div id="home">
   <div id="hhead"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c9 10 17 19 17 32a17 17 0 0 1-34 0C15 24 24 16 32 4z" fill="#C96A2B"/><path d="M32 30c5 6 9 10 9 16a9 9 0 0 1-18 0c0-6 4-10 9-16z" fill="#E9B44C"/></svg><div class="ht"><b>Kompendium Lite</b><span id="cnt"></span></div><button id="fbh" aria-label="Feedback">✎</button><button id="imt">Test</button><button id="imp">Sheets</button></div>
   <div id="flt"></div><div id="wrap"><div id="abc"></div><div id="list"></div></div>
   <div id="dock"><svg viewBox="0 0 24 24" fill="none" stroke="#F6EBD6" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="text" placeholder="Lied suchen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="qx" aria-label="Leeren">✕</button></div>
 </div>
-<div id="reader"><div id="lt"><span class="ti"></span><span class="cp"></span></div><div id="zl"></div><button id="md" aria-label="Zeilen zusammenziehen">¶</button><button id="stp" aria-label="Teststatus"></button><button id="tw" aria-label="Test oder Original"></button><div id="fdk"><div id="dch"><button>Akkord</button><button>Text</button><button>Fehlt</button><button>Reihenfolge</button><button>Sonst.</button></div><textarea id="dn" rows="2" placeholder="Feedback zu diesem Lied … (wird automatisch gespeichert)"></textarea><div class="dr"><span id="dc"></span><button class="alt" id="dl">Alle</button><button id="dk">Kopieren</button><button id="ds">Teilen</button></div></div><button id="back" aria-label="Zurück">✕</button></div>
+<div id="reader"><div id="lt"><span class="ti"></span><span class="cp"></span></div><div id="zl"></div><button id="md" aria-label="Zeilen zusammenziehen">¶</button><button id="ok" aria-label="Haken: auf dem iPhone getestet">✓</button><button id="stp" aria-label="Teststatus"></button><button id="tw" aria-label="Test oder Original"></button><div id="fdk"><div id="dch"><button>Akkord</button><button>Text</button><button>Fehlt</button><button>Reihenfolge</button><button>Sonst.</button></div><textarea id="dn" rows="2" placeholder="Feedback zu diesem Lied … (wird automatisch gespeichert)"></textarea><div class="dr"><span id="dc"></span><button class="alt" id="dl">Alle</button><button id="dk">Kopieren</button><button id="ds">Teilen</button></div></div><button id="back" aria-label="Zurück">✕</button></div>
 <input id="fi" type="file"><input id="ft" type="file" style="display:none">
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.5.0";
+const VER="0.5.1";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -222,16 +225,17 @@ const cnt=()=>{const e=$('#cnt');if(!e)return;const o=SONGS.filter(x=>!x.tst).le
 const L0=s=>{const c=s.sk[0];return /[a-z]/.test(c)?c.toUpperCase():"#"};
 let CUR=[],FILT="";
 const fbHas=s=>{const a=LS.get('lkl-fb')[s.k];return!!(a&&a.txt)};
+const hidOf=s=>!!s.tst&&stOf(s)===1;
 const doneOf=s=>!!s.tst&&(fbHas(s)||stOf(s)>=1);
 const STN=["rot","gelb","grün"];
-function fltBar(){const T=SONGS.filter(x=>x.tst),b=$("#flt");if(!T.length){b.style.display="none";FILT="";return}b.style.display="flex";const c=[0,1,2].map(i=>T.filter(x=>stOf(x)===i).length),od=T.filter(x=>!doneOf(x)).length,ed=T.length-od;
+function fltBar(){const T=SONGS.filter(x=>x.tst),b=$("#flt");if(!T.length){b.style.display="none";FILT="";return}b.style.display="flex";const c=[0,1,2].map(i=>T.filter(x=>stOf(x)===i).length),V=T.filter(x=>!hidOf(x)),od=V.filter(x=>!doneOf(x)).length,ed=V.length-od;
   const B=(f,cl,t)=>'<button data-f="'+f+'" class="'+cl+(FILT===(f===""?"":f==="o"||f==="e"?f:+f)?" on":"")+'">'+t+'</button>';
   b.innerHTML=B("","","Alle")+B("o","","Offen "+od)+B("e","","Erledigt "+ed)+[0,1,2].map(i=>B(i,"c"+i,c[i]+" "+STN[i])).join("");
   b.querySelectorAll("button").forEach(x=>x.onclick=()=>{const f=x.dataset.f;FILT=f===""?"":(f==="o"||f==="e")?f:+f;render()})}
 function render(){
   const q=$("#q").value.trim(),nq=norm(q),box=$("#list");$("#dock").classList.toggle("has",!!q);
   if(!SONGS.length){$("#abc").innerHTML="";box.innerHTML='<div id="empty"><p><b>Noch keine Lieder.</b><br>Tippe auf „Sheets laden“ und wähle die Datei <i>Lagerfeuer Sheets.lksheets</i>. Sie bleibt nur auf diesem iPhone.</p><button id="ld">Sheets laden</button></div>';$("#ld").onclick=()=>$("#fi").click();return}
-  fltBar();let rows=[],hits=null;const SRC=FILT===""?SONGS:SONGS.filter(x=>x.tst&&(FILT==="o"?!doneOf(x):FILT==="e"?doneOf(x):stOf(x)===FILT));
+  fltBar();let rows=[],hits=null;const SRC=FILT===""?SONGS.filter(x=>!hidOf(x)):SONGS.filter(x=>x.tst&&(FILT==="o"?!doneOf(x)&&!hidOf(x):FILT==="e"?doneOf(x)&&!hidOf(x):stOf(x)===FILT));
   if(nq){const a=SRC.filter(s=>s.n.includes(nq)),ks=new Set(a.map(s=>s.k));
     const b=nq.length>=3?SRC.filter(s=>!ks.has(s.k)&&s.tx.includes(nq)):[];
     a.sort((x,y)=>(y.n.startsWith(nq)-x.n.startsWith(nq)));rows=a.concat(b);hits=b}
@@ -246,7 +250,7 @@ function render(){
   box.innerHTML=h;box.querySelectorAll(".stp").forEach(x=>x.onclick=e=>{e.stopPropagation();stNext(CUR[+x.dataset.t])});
   $("#abc").style.display=nq?"none":"flex";
   if(!nq){const have=new Set(rows.map(L0));$("#abc").innerHTML=[..."#ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c=>'<span data-l="'+c+'" style="opacity:'+(have.has(c)?1:.25)+'">'+c+'</span>').join("")}}
-function stNext(s){if(!s||!s.tst)return;const c=stOf(s);if(c===2){toast("Grün wird nur am iPad gesetzt");return}const o=LS.get('lkl-st');o[s.tk]=c?0:1;LS.set('lkl-st',o);toast("Status: "+STN[o[s.tk]]);render();stSync()}
+function stNext(s){if(!s||!s.tst)return;const c=stOf(s);if(c===2){toast("Grün wird nur am iPad gesetzt");return}const o=LS.get('lkl-st');o[s.tk]=c?0:1;LS.set('lkl-st',o);if(o[s.tk]===1){toast("Haken gesetzt – Lied ist aus der Testliste (unter „gelb“ wiederzufinden)",3200);if(POS>=0&&$("#reader").classList.contains("on")){closeSong();return}}else toast("Status: rot");render();stSync()}
 function jump(c){const e=$("#L"+(c==="#"?"0":c));if(e)$("#list").scrollTop=e.offsetTop-$("#list").offsetTop-2}
 /* ---- Sheet-Engine (aus dem großen Kompendium) ---- */
 const ipdEsc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -455,8 +459,9 @@ $("#back").onclick=closeSong;$("#md").onclick=toggleMode;
 
 function twinOf(s){return SONGS.find(x=>s.tst?(!x.tst&&x.k===s.tk):(x.tst&&x.tk===s.k))}
 function stSync(){const sg=POS>=0?CUR[POS]:null,a=$("#stp"),t=$("#tw");if(!sg){return}
-  if(sg.tst){a.style.display="block";a.className="s"+stOf(sg);a.textContent="Test · "+STN[stOf(sg)]}else a.style.display="none";
+  $("#ok").style.display=sg.tst&&stOf(sg)===0?"block":"none";if(sg.tst){a.style.display="block";a.className="s"+stOf(sg);a.textContent="Test · "+STN[stOf(sg)]}else a.style.display="none";
   const w=sg.tst||twinOf(sg)?1:0;if(w){t.style.display="block";t.className=(sg.tst?"tt s"+stOf(sg):"to");t.textContent=sg.tst?"⇄ Orig.":"⇄ Test"}else t.style.display="none"}
+$("#ok").onclick=()=>{const sg=CUR[POS];if(sg)stNext(sg)};
 $("#stp").onclick=()=>{const sg=CUR[POS];if(sg)stNext(sg)};
 $("#tw").onclick=()=>{const sg=CUR[POS];if(!sg)return;const w=twinOf(sg);if(!w){toast("Zu diesem Lied gibt es keine "+(sg.tst?"Original":"Test")+"fassung");return}CUR[POS]=w;openSong(POS);toast(w.tst?"Testfassung":"Originalfassung",1200)};
 /* ---- Feedback ---- */
