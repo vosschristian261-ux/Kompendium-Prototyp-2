@@ -201,7 +201,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.5.6";
+const VER="0.5.7";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -497,16 +497,8 @@ function fbDock(force){const n=$("#dn");if(!n)return;const sg=POS>=0?CUR[POS]:nu
 function kbSync(){try{const v=window.visualViewport;if(!v)return;const kb=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));document.documentElement.style.setProperty("--kb",kb+"px");if(kb>40)document.documentElement.style.setProperty("--wb","0px");else document.documentElement.style.removeProperty("--wb");const d=$("#fdk");if(d&&d.offsetHeight)document.documentElement.style.setProperty("--dh",d.offsetHeight+"px")}catch(_){}}
 if(window.visualViewport)visualViewport.addEventListener("resize",kbSync);
 $("#dn").oninput=()=>{const c=fbCtx();if(c)fbSave(c,$("#dn").value)};$("#dn").onfocus=()=>setTimeout(kbSync,300);$("#dn").onblur=()=>setTimeout(kbSync,300);
-function fbClear(){const c=fbCtx()||cx;if(!c)return;const n=$("#dn"),m=$("#fbn");if(n)n.value="";if(m)m.value="";fbSave(c,"");document.querySelectorAll("#isheet .mk").forEach(e=>{e.classList.remove("mk");delete e.dataset.q});toast("Textfeld geleert",1200)}
+function fbClear(){const c=fbCtx()||cx;if(!c)return;const n=$("#dn"),m=$("#fbn");if(n)n.value="";if(m)m.value="";fbSave(c,"");toast("Textfeld geleert",1200)}
 $("#dx").onclick=fbClear;$("#dk").onclick=fbCopy;$("#ds").onclick=fbShare;$("#dl").onclick=fbOpen;
-function lineQuote(el){const blk=el.closest(".blk");let lab="";if(blk){const l=blk.querySelector(".lab,.sec");lab=l?l.textContent.replace(/\u21b3|\u00d7.*$/g,"").trim():""}
-  if(!lab&&blk){let q=blk.previousElementSibling;while(q&&!lab){const l=q.querySelector&&(q.classList.contains("sec")?q:q.querySelector(".lab,.sec"));if(l)lab=l.textContent.replace(/\u21b3|\u00d7.*$/g,"").trim();q=q.previousElementSibling}}
-  const c=el.cloneNode(true);c.querySelectorAll(".lab").forEach(x=>x.remove());c.querySelectorAll("i").forEach(i=>{i.textContent="["+i.textContent.trim()+"]"});
-  let t=c.textContent.replace(/\s+/g," ").trim();if(t.length>90)t=t.slice(0,90)+"…";return"\u25b8 "+(lab?lab+" ":"")+"\u00ab"+t+"\u00bb"}
-$("#zl").addEventListener("click",e=>{if(land())return;const el=e.target.closest(".ln,.cr");if(!el||!$("#isheet").contains(el))return;const n=$("#dn"),c=fbCtx();if(!c)return;
-  if(el.dataset.q){const L=n.value.split("\n").filter(x=>x!==el.dataset.q);n.value=L.join("\n");delete el.dataset.q;el.classList.remove("mk")}
-  else{const q=lineQuote(el);el.dataset.q=q;el.classList.add("mk");n.value=(n.value&&!n.value.endsWith("\n")?n.value+"\n":n.value)+q+"\n"}
-  fbSave(c,n.value)});
 document.querySelectorAll("#dch button").forEach(b=>b.onclick=()=>{const n=$("#dn"),c=fbCtx();if(!c)return;n.value=(n.value&&!n.value.endsWith("\n")?n.value+"\n":n.value)+b.textContent+": ";n.focus();fbSave(c,n.value)});
 
 $("#fbh").onclick=fbOpen;fbCount();
