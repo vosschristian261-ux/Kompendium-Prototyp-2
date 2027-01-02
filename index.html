@@ -201,7 +201,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);font-famil
 <div id="msg"></div><button id="upd">Neue Version – tippen zum Neuladen</button>
 <script>
 "use strict";
-const VER="0.5.4";
+const VER="0.5.5";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const BK={pf18:"Pfadfinder 2018",cs:"Sammlung"};
@@ -481,10 +481,11 @@ async function fbShare(){const t=fbReport(false);if(!t){toast("Nichts Neues zu s
 function fbList(){const box=$("#fbls");if(!box)return;const a=LS.get(FBK);let h="";for(const k in a){const x=a[k];if(!x.txt)continue;h+='<div class="fbi'+(x.sent?" sent":"")+'" data-k="'+k.replace(/"/g,"&quot;")+'"><div><b>'+(k==="_allg"?"Allgemein":x.t.replace(/</g,"&lt;"))+(x.sent?" ✓ gesendet":"")+'</b>'+x.txt.replace(/</g,"&lt;")+'</div><button aria-label="Löschen">✕</button></div>'}
   box.innerHTML=h||'<div class="fbi">Noch nichts geschrieben.</div>';box.querySelectorAll(".fbi button").forEach(b=>b.onclick=()=>{const a=LS.get(FBK);delete a[b.parentNode.dataset.k];LS.set(FBK,a);fbCount();fbList();const n=$("#fbn");if(n&&cx)n.value=(a[cx.k]||{}).txt||"";fbDock(true)})}
 let cx=null;
+function diag(){try{const t=document.createElement('div');t.style.cssText='position:fixed;left:0;top:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(t);const cs=getComputedStyle(t),r=[cs.paddingTop,cs.paddingBottom].join('/');t.remove();const vv=visualViewport;return 'v'+VER+' · '+(navigator.standalone?'App':'Safari')+' · inner '+innerWidth+'x'+innerHeight+' · screen '+screen.width+'x'+screen.height+' · vv '+Math.round(vv.width)+'x'+Math.round(vv.height)+' · safe '+r+' · H '+(document.documentElement.style.getPropertyValue('--H')||'-')+' · wb '+wbGet()}catch(e){return 'diag '+e}}
 function fbOpen(){fbClose();cx=fbCtx();const key=cx?cx.k:"_allg",rd=!!cx&&land();
   const p=document.createElement("div");p.id="fbp";if(rd)p.className="in";
-  p.innerHTML='<div class="fbc"><div class="fbh"><b>Feedback</b><span>'+(cx?cx.t.replace(/</g,"&lt;"):"Allgemein (ganze App)")+'</span><button id="fbx" aria-label="Schließen">✕</button></div><textarea id="fbn" rows="3" placeholder="'+(cx?"Was fällt dir bei diesem Lied auf? (Schrift, Umbruch, Position …)":"Was soll an der App besser werden?")+'"></textarea><div class="fbr"><span id="fbc"></span><button class="alt" id="fbq">Leeren</button><button class="alt" id="fbl">Alle</button><button id="fbk">Kopieren</button><button id="fbs">Teilen</button></div><div id="fbls"></div></div>';
-  (rd?$("#reader"):document.body).appendChild(p);
+  p.innerHTML='<div class="fbc"><div class="fbh"><b>Feedback</b><span>'+(cx?cx.t.replace(/</g,"&lt;"):"Allgemein (ganze App)")+'</span><button id="fbx" aria-label="Schließen">✕</button></div><textarea id="fbn" rows="3" placeholder="'+(cx?"Was fällt dir bei diesem Lied auf? (Schrift, Umbruch, Position …)":"Was soll an der App besser werden?")+'"></textarea><div class="fbr"><span id="fbc"></span><button class="alt" id="fbq">Leeren</button><button class="alt" id="fbl">Alle</button><button id="fbk">Kopieren</button><button id="fbs">Teilen</button></div><div id="dg" style="font-size:11px;opacity:.7;padding:6px 2px 0"></div><div id="fbls"></div></div>';
+  (rd?$("#reader"):document.body).appendChild(p);$("#dg").textContent=diag();
   const n=$("#fbn");n.value=(LS.get(FBK)[key]||{}).txt||"";
   n.oninput=()=>{fbSave(cx,n.value);fbDock(true)};
   $("#fbx").onclick=fbClose;p.onclick=e=>{if(e.target===p)fbClose()};
